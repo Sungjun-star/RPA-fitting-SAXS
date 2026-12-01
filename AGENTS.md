@@ -9,6 +9,7 @@ The specification is `docs/SPEC.md`. The work plan is `docs/PLAN.md`. Follow the
 
 ## Reference and tests (do not weaken)
 - Never edit `reference/golden.json` or `reference/compare.py`.
+- `reference/golden_bb.json` and the files `examples/bb_*.csv` are references like `golden.json`: never edit them.
 - Never loosen a test threshold or delete a test to make it pass. If a test or a comparison fails, stop and report.
 - A difference from `reference/golden.json` is not automatically your bug: explain which value is right, with evidence
   (formula in SPEC, a small numerical check, a plot), and wait for the user's decision before changing code.

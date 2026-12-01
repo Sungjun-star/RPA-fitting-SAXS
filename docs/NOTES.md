@@ -16,6 +16,12 @@
 
 ## Decisions already applied
 
+- Rule (added in phase 3b, also in `AGENTS.md`): `reference/golden_bb.json` and `examples/bb_*.csv` are references
+  like `golden.json` — never edit them.
+- Phase 3b: the self-test summary prints `<k> of 10` (T1–T10); it becomes `<k> of 11` in phase 3c when T11 is added.
+  `key_results.json` `tests_passed` counts only T1–T9 (number after "T" in the first word of the test name, 1–9).
+  In phase 3b `prefit_bb` and `postfit_bb` in `key_results_bb.json` are null (they come from T11 in phase 3c).
+
 - `#2-4`: bad files are skipped with the full error text; failed downloads and unreadable files are counted by cause;
   the notebook stops with a clear message if no file could be loaded.
 - `fit_rpa` / `fit_comb` return the model curve on the fitted q (not a function); all plots and tests use that same q.
