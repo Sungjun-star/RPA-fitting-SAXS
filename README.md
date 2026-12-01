@@ -55,7 +55,7 @@ FINAL VERDICT: no contradiction with mean-field RPA (necessary condition only)
 13 of 13 self-tests passed
 ALL SELF-TESTS PASSED
 ```
-(입력값은 α = 3.9 K, β = 0.028입니다.)
+(입력값은 α = 3.9 K, β = 0.028입니다.) §7 안에 나오는 WARNING 줄(요동 예제와 T12)은 시험이 일부러 만드는 예상된 출력입니다. 실제 데이터에 대한 판정은 #3-2와 #5-1에 있으며 경고가 없습니다.
 
 ### 2. `sampleA_T180C_A.csv` 업로드 (q 단위 Å⁻¹)
 
