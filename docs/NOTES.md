@@ -30,6 +30,20 @@
 - Cells now: T12 `#7-10`, key results `#7-11`, summary `#7-12` (`<k> of 12`). `key_results.json` `tests_passed` =
   T1–T9 count; `key_results_bb.json` `tests_passed_total` = T1–T11 count (golden files unchanged).
 
+## Phase 5c (after the course AI TA review of the README)
+
+- `fit_rpa(q, I, sigma, N, f, p0=None)`: `p0=None` keeps the SPEC §1.1 initial guesses exactly (golden values
+  unchanged); a full `[K0, chi0, Rg0, B0]` can be passed (used by T13).
+- T13 (`#7-11`, offline, demo 150 C file): refits with chi0 = 0.1 / 0.9 chi_max and Rg0 × 0.5 / × 2 (K0 recalculated
+  with the SPEC formula) must give the baseline chi within rel 1e-4; fits on q ≤ 1.0 and q ≥ 0.1 nm⁻¹ must be within
+  3 × their chi error of the baseline. Cells now: key results `#7-12`, summary `#7-13` (`<k> of 13`).
+  `tests_passed` = T1–T9 count, `tests_passed_total` = T1–T11 count (unchanged).
+- **`docs/example_run.ipynb`** is the executed default run (with outputs, local `.venv`, Python 3.15) linked from the
+  README. It must be **regenerated whenever the notebook changes**: run the notebook in `run/` with the default form
+  (`jupyter nbconvert --to notebook --execute saxs_rpa_fit.ipynb --output saxs_rpa_fit_out.ipynb`), then copy
+  `run/saxs_rpa_fit_out.ipynb` to `docs/example_run.ipynb` and check it for local paths. `saxs_rpa_fit.ipynb` itself
+  stays without outputs.
+
 ## Decisions already applied
 
 - Rule (added in phase 3b, also in `AGENTS.md`): `reference/golden_bb.json` and `examples/bb_*.csv` are references
