@@ -16,6 +16,20 @@
   output unchanged); `postfit_check` prints `(fit at limit)` next to T_s from χ(T) when a fit is at the spinodal limit.
   (The helper is not called `skipped`, because `#2-4` uses `skipped` for the list of skipped files.)
 
+## Phase 5b (q-unit gap found in the Colab check)
+
+- A wrong `q_unit_user` is invisible in χ: the fit compensates with a 10× R_g (Colab: sampleA in Å⁻¹ read as nm⁻¹ gave
+  Rg = 45.857 nm and the same χ = 0.03658).
+- `#2-4` `check_q_units(series)`: q at max(I) per file; files with the maximum in the first or last 3 points are reported
+  as "no interior peak - unit check skipped for <file>" and left out; with ≥ 2 remaining files, a file more than a
+  factor 3 from the median gets `WARNING: possible q-unit mismatch for <file> (peak at <q> nm^-1, median <q_med> nm^-1)
+  - check q_unit_user`. Warn only. No warning with the default data.
+- T12 (`#7-10`, offline): `test_units/T150C_A.csv` = demo T150C with q / 10; (a) "A^-1" gives 0.05–1.5 nm⁻¹,
+  (b) same χ and R_g as the demo fit (rel 1e-6), (c) loaded as "nm^-1" with the 7 demo files it is flagged,
+  (d) the demo files alone are not flagged.
+- Cells now: T12 `#7-10`, key results `#7-11`, summary `#7-12` (`<k> of 12`). `key_results.json` `tests_passed` =
+  T1–T9 count; `key_results_bb.json` `tests_passed_total` = T1–T11 count (golden files unchanged).
+
 ## Decisions already applied
 
 - Rule (added in phase 3b, also in `AGENTS.md`): `reference/golden_bb.json` and `examples/bb_*.csv` are references
