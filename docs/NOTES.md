@@ -18,9 +18,11 @@
 
 - Rule (added in phase 3b, also in `AGENTS.md`): `reference/golden_bb.json` and `examples/bb_*.csv` are references
   like `golden.json` — never edit them.
-- Phase 3b: the self-test summary prints `<k> of 10` (T1–T10); it becomes `<k> of 11` in phase 3c when T11 is added.
-  `key_results.json` `tests_passed` counts only T1–T9 (number after "T" in the first word of the test name, 1–9).
-  In phase 3b `prefit_bb` and `postfit_bb` in `key_results_bb.json` are null (they come from T11 in phase 3c).
+- `key_results.json` `tests_passed` counts only T1–T9 (number after "T" in the first word of the test name, 1–9).
+- Phase 3c: `fit_series(series, N, f, q_min=0.0, q_max=np.inf, model="linear", bb=None)` and
+  `postfit_check(fits, chiT, pre, N, f, model="linear", bb=None)` — new arguments only as keyword defaults, the linear
+  path is unchanged. T11 is `#7-9`; key results moved to `#7-10`, the summary to `#7-11` (`<k> of 11`, sorted by test
+  number). `prefit_bb` / `postfit_bb` in `key_results_bb.json` come from T11.
 
 - `#2-4`: bad files are skipped with the full error text; failed downloads and unreadable files are counted by cause;
   the notebook stops with a clear message if no file could be loaded.
@@ -29,5 +31,5 @@
 - Fewer than 3 distinct temperatures: `chiT_fit` prints a message and returns None. Fewer than 4 temperatures: the
   pre-fit check is skipped (warn = False). The FINAL VERDICT then ends with
   "(pre-fit check and T_s comparison skipped)"; the default-run wording is unchanged.
-- Section 7 cell order: `#7-9` writes `outputs/key_results.json`, `#7-10` is the self-test summary, so the summary is
-  the last output of the notebook (overrides the "last cell" wording in SPEC §9).
+- Section 7 cell order: the key-results cell (now `#7-10`) comes before the self-test summary (now `#7-11`), so the
+  summary is the last output of the notebook (overrides the "last cell" wording in SPEC §9).
