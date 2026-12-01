@@ -1,18 +1,20 @@
 # NOTES — decisions to carry into later phases
 
-## For phase 5 (README and finishing)
+## Phase 5 items (done in phase 5)
 
-1. **Background method and T_s.** Add this line to the §3 markdown of `saxs_rpa_fit.ipynb` and to the README "한계"
-   (limits) section, with the numbers updated from the final run:
-
-   > T_s from 1/I_max depends on the background method (here 10.5 C with high-q median vs 5.0 C with A/q^2 + B);
-   > use it as a consistency check, not as a measured value.
-
-2. **Bad input files.** Update the README "시험해 보기" row for `examples/bad_no_temperature.csv`: the file is skipped
-   (not a stop) and the full ValueError text is printed, e.g.
-   `skipped file (url) bad_no_temperature.csv -> ValueError: bad_no_temperature.csv: temperature not found in file name (use e.g. T150C.csv)`,
-   and it is counted in the summary line `skipped: N file(s) (... download failed, ... could not be read)`.
+1. **Background method and T_s** — added to the §3 markdown and the README "한계". Numbers are for the 7 demo files
+   only: T_s from 1/I_max = 10.5 C with "high-q median" vs 5.1 C with "A/q^2 + B" (on all 10 collected files it is
+   10.5 C vs 5.0 C). Use it as a consistency check, not as a measured value.
+2. **Bad input files** — README "시험해 보기" row for `examples/bad_no_temperature.csv`: skipped with the full
+   ValueError text, counted in `skipped: 1 file(s) (0 download failed, 1 could not be read)`, notebook continues.
    The notebook stops only if no file at all could be loaded.
+3. README upload rows (`sampleA_T180C_A.csv`, `bad_no_temperature.csv`) were produced locally by reading the same files
+   by URL (same form values); only the source label differs (`url` vs `upload`). The real upload is checked in Colab.
+
+- Phase 5 notebook changes: `import json` moved to `#1-1`; `skip_test(name, reason)` records tests that do not apply
+  (T4, T8), and the summary then prints `<k> of 11 self-tests passed (<s> skipped for these form values)` (default
+  output unchanged); `postfit_check` prints `(fit at limit)` next to T_s from χ(T) when a fit is at the spinodal limit.
+  (The helper is not called `skipped`, because `#2-4` uses `skipped` for the list of skipped files.)
 
 ## Decisions already applied
 
