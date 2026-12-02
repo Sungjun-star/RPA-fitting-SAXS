@@ -89,3 +89,18 @@
   "(pre-fit check and T_s comparison skipped)"; the default-run wording is unchanged.
 - Section 7 cell order: the key-results cell (now `#7-10`) comes before the self-test summary (now `#7-11`), so the
   summary is the last output of the notebook (overrides the "last cell" wording in SPEC §9).
+
+## v3 (phase 6g, `docs/SPEC_v3.md`)
+
+- **Total-PDI rule:** `pdi_second_block` (Lynd & Hillmyer 2005, Lee 2023 SI Table S1 note 1), weight fractions from
+  `M0_A`, `M0_B` (linear) or `bb_M_mm_A`, `bb_M_mm_B` (bottlebrush; macromonomers assumed monodisperse). Form field
+  `PDI_mode` ("block PDIs" default | "first block + total"); the computed PDI_B replaces the form value.
+- **Backbone dispersity:** `comb_F_disp`, `comb_spinodal_disp`; `fit_comb_lit(..., arch, pdi)` calls the old functions
+  unchanged for pdi (1, 1), so all v2 numbers are identical. `fit_series` / `postfit_check` take `pdi`.
+- New `#6-9` (section 6.6) and T14 (`#7-12`); key results `#7-13`, summary `#7-14`; `bg_method` explained in `#3-2` and
+  section 3.
+- **Decision (author):** with `PDI_mode = first block + total` the computed PDI_B = 1.19003 is not exactly the default
+  1.19, so T4 and T8 stay skipped (12 of 14); the T4/T8 condition was not loosened.
+- `#2-1` prints PDI_B with `:g` (default output unchanged).
+- **Result:** default 14 of 14, `compare.py` 157 and 86 values agree; bottlebrush 12 of 14; PDI_mode run 12 of 14 with
+  the same χ(T). README "AI 사용": only the two numbers changed (14 tests, 157 values), as asked by the author.
