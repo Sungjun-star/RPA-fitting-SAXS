@@ -3,7 +3,7 @@
 Usage:  python reference/compare.py outputs/key_results.json [reference/golden.json]
         python reference/compare.py outputs/key_results_bb.json reference/golden_bb.json
 
-Version 2 (literature mode, Woo 2017 / Lee 2023).
+Version 3 (literature mode, Woo 2017 / Lee 2023; block dispersity from the total PDI; bottlebrush backbone dispersity).
 
 Each number is checked with a tolerance chosen by what it is (see RULES below).
 A difference is NOT automatically a bug in the new code: decide which one is right
@@ -27,6 +27,8 @@ RULES = [
     ("pair_count_max_rel_err", ("below", 1e-10)),
     ("woo_vs_leibler", ("below", 1e-10)),
     ("comb_linear_limit_max_rel_diff", ("below", 0.01)),
+    ("comb_disp_pdi1", ("below", 1e-6)),
+    ("comb_disp_nsc0", ("below", 0.01)),
     ("start_max_rel_diff", ("below", 1e-4)),
     ("win_max_dev_in_sigma", ("below", 3.0)),
     ("chiN_s", ("rel", 1e-6, 0.0)),
