@@ -7,7 +7,7 @@
 ## 실행 방법
 
 1. 위의 **Open in Colab** 버튼을 누르거나, Colab에서 `saxs_rpa_fit.ipynb`를 엽니다.
-2. **런타임 ▸ 모두 실행**을 누릅니다. 입력할 것은 없습니다. 첫 코드 셀(#1-1)이 numpy, scipy, matplotlib를 자동으로 설치하고(`%pip install`, `requirements.txt`와 같은 패키지), 노트북이 합성 데이터(Woo 2017의 SM21 PS-b-PMMA 조건, 190–210 °C)를 직접 만들고, 이 저장소의 `examples/` 파일 3개를 URL로 읽습니다. 맨 아래 셀이 전체 실행 시간(`total run time: … s`, 실행 환경 준비 시간은 제외)을 출력합니다. 로컬 실행에서는 약 9초였고, Colab에서는 실행 환경 준비와 패키지 확인 시간이 더해집니다.
+2. **런타임 ▸ 모두 실행**을 누릅니다. 입력할 것은 없습니다. 첫 코드 셀(#1-1)이 numpy, scipy, matplotlib를 자동으로 설치하고(`%pip install`, `requirements.txt`와 같은 패키지), 노트북이 합성 데이터(Woo 2017의 SM21 PS-b-PMMA 조건, 190–210 °C)를 직접 만들고, 이 저장소의 `examples/` 파일 3개를 URL로 읽습니다. 맨 아래 셀이 전체 실행 시간을 출력합니다. Colab에서는 `total run time: 58.8 s`였고, 여기에 런타임 준비(연결과 패키지 확인) 시간이 더해집니다.
 3. 맨 아래 셀(#7-13)에 다음 두 줄이 나오면 정상입니다.
    ```
    13 of 13 self-tests passed
@@ -30,7 +30,7 @@
 | 입력 (`examples/`) | 하는 방법 | 기대 결과 (요약) |
 |---|---|---|
 | (입력 없음) + `T192C.csv`, `T200C.dat`, `T208C.csv` | 런타임 ▸ 모두 실행 | 파일 9개(demo 6 + URL 3), χ(T) = (4.183 ± 0.128) K/T + (0.03688 ± 0.00027), 경고 없음, `13 of 13 self-tests passed` |
-| `sampleA_T204C_A.csv` | 업로드, q 단위 Å⁻¹ | 204 °C 파일의 χ = 0.045658 ± 0.000012 (참값 0.045638), R = 4.931 nm, `13 of 13 self-tests passed` |
+| `sampleA_T204C_A.csv` | `url_list` 비우기, 업로드, q 단위 Å⁻¹ | 204 °C 파일의 χ = 0.045658 ± 0.000012 (참값 0.045638), R = 4.931 nm, `13 of 13 self-tests passed` |
 | `bad_no_temperature.csv` | 업로드 | 안내 문장과 함께 건너뛰고 계속 실행, `skipped: 1 file(s) (0 download failed, 1 could not be read)` |
 | `bb_T150C.csv` … `bb_T230C.csv` | URL 5개, `model` = bottlebrush | 파일 5개, χ(T) = (1.677 ± 0.093) K/T − (0.00110 ± 0.00021), 경고 없음, `11 of 13 self-tests passed (2 skipped for these form values)` |
 
@@ -61,7 +61,16 @@ ALL SELF-TESTS PASSED
 
 ### 2. `sampleA_T204C_A.csv` 업로드 (q 단위 Å⁻¹)
 
-#2-1에서 `use_upload` 체크, `q_unit_user`를 `A^-1`로, **`url_list` 칸을 비움** → 모두 실행 → 업로드 창에서 `examples/sampleA_T204C_A.csv` 선택. #2-1 출력:
+#2-1에서 `use_upload` 체크, `q_unit_user`를 `A^-1`로, **`url_list` 칸을 비움** → 모두 실행 → 업로드 창에서 `examples/sampleA_T204C_A.csv` 선택.
+
+`url_list`를 비우는 이유: `q_unit_user`는 URL, Google Drive, 업로드 파일 **모두에 함께** 적용되는 하나의 단위입니다. 기본 `url_list`의 예제 3개는 nm⁻¹ 파일이므로, 그대로 두고 `A^-1`을 고르면 이 세 파일도 10배로 바뀌어 q = 0.500–15.000 nm⁻¹가 됩니다. 이때 #2-4에 다음 경고가 나오는데, 이것은 q 단위 점검이 제대로 작동한다는 뜻입니다 (Colab 확인에서도 세 파일 모두 경고가 나왔습니다; 아래 숫자는 로컬 실행):
+```
+WARNING: possible q-unit mismatch for T192C.csv (peak at 3.54 nm^-1, median 0.351 nm^-1) - check q_unit_user
+WARNING: possible q-unit mismatch for T200C.dat (peak at 3.52 nm^-1, median 0.351 nm^-1) - check q_unit_user
+WARNING: possible q-unit mismatch for T208C.csv (peak at 3.5 nm^-1, median 0.351 nm^-1) - check q_unit_user
+```
+
+`url_list`를 비운 경우의 #2-1 출력:
 ```
 demo = True, drive = False, upload = True, q unit of user files = A^-1, fit range 0.0-100.0 nm^-1, window 0.8-1.25 q*, chi(T) uses T >= 0.0 C
 ```
@@ -190,6 +199,7 @@ T4와 T8은 선형 모델의 demo 데이터를 시험하므로 이 설정에서�
 - **피팅 구간 안에서는 두 모델이 똑같이 잘 맞습니다**: 0.80–1.25 q* 구간에서는 선형 모델과 bottlebrush 모델의 rms가 거의 같지만 χ는 약 13 % 다릅니다. 구조(선형/bottlebrush)는 피팅이 아니라 합성 정보로 정해야 합니다.
 - **χ(T)는 평균장 온도 범위에서만**: ODT 근처의 파일은 요동 때문에 평균장 χ가 맞지 않습니다. 문헌처럼 평균장 범위의 온도만 χ(T)에 쓰도록 `T_min_chiT`를 정하십시오. 그보다 낮은 온도의 파일은 피팅해서 보여 주지만 χ(T)에는 쓰지 않습니다.
 - 배경: 데이터는 배경을 뺀 것이어야 합니다 (기본값 `bg_method` = `none`). 원자료에는 `high-q median`이나 `A/q^2 + B`를 고를 수 있지만, 1/I_max에서 구한 T_s가 방법에 따라 달라지므로 측정값이 아니라 일관성 점검용으로만 쓰십시오.
+- `q_unit_user`는 URL, Google Drive, 업로드 파일에 함께 적용되는 하나의 단위입니다. 단위가 다른 파일을 섞으려면 한 단위로 맞춘 뒤 넣거나, 단위별로 따로 실행하십시오.
 - q 단위 경고는 피크 위치(I가 최대인 q)를 비교하는 경험적 점검입니다. 분자량이 크게 다른 시료를 섞거나 저각 상승이 강하면 잘못된 경고가 나올 수 있고, 경고만 할 뿐 멈추지 않습니다.
 - 실제 측정의 효과(기울어진 배경, 저각 상승, 장비 분해능에 의한 smearing)는 시험하지 않았습니다. 모든 검증은 합성 데이터로 했으며, 이는 정답을 알기 때문에 고른 것입니다. 파일의 σ 열은 읽지만 피팅에는 쓰지 않습니다 (문헌처럼 가중치 없는 피팅).
 - 선형 모델: 블록 분산도(Schulz–Zimm 분포)는 포함하지만, 두 블록의 기준 부피당 통계적 segment 길이가 같다고 가정합니다. 그래서 블록 반지름이 R_A² = R² f_A, R_B² = R² f_B로 묶이고 길이 R 하나만 피팅합니다.
@@ -216,7 +226,7 @@ DOI로 존재와 서지만 확인한 문헌 (식은 본문과 대조하지 않�
 - 이 노트북은 Claude Code가 이전 코드를 보지 않고 명세서만으로 다시 작성했습니다.
 - `reference/compare.py`가 노트북의 결과 파일을 정답지와 비교합니다: `outputs/key_results.json` ↔ `reference/golden.json` (값 134개), `outputs/key_results_bb.json` ↔ `reference/golden_bb.json` (값 86개). 현재 결과는 둘 다 `ALL VALUES AGREE WITH THE REFERENCE`입니다.
 - 각 단계의 결과는 claude.ai에서 검토했고, 작성자가 승인했습니다. 단계별 결정은 `docs/NOTES.md`에 기록했습니다.
-- 마지막 확인은 Google Colab에서 했습니다.
+- 마지막 확인은 Google Colab에서 했습니다: v2(문헌 방식) 노트북의 기본 실행이 `13 of 13 self-tests passed`, `total run time: 58.8 s`였고, `sampleA_T204C_A.csv` 업로드(q 단위 Å⁻¹) 시험도 했습니다.
 
 ## AI 사용
 
