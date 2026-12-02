@@ -104,3 +104,14 @@
 - `#2-1` prints PDI_B with `:g` (default output unchanged).
 - **Result:** default 14 of 14, `compare.py` 157 and 86 values agree; bottlebrush 12 of 14; PDI_mode run 12 of 14 with
   the same χ(T). README "AI 사용": only the two numbers changed (14 tests, 157 values), as asked by the author.
+
+## 6h (form layout only)
+
+- `#2-1` split into four cells; other cell numbers unchanged. The cells are `#2-1` (model, `PDI_mode`, fit settings,
+  data sources), `#2-1a` (linear chain), `#2-1b` (bottlebrush structure) and `#2-1c` (checks, `PDI_mode` handling,
+  `lit_user`, `bb_user` / `pdi_bb_user`, all former `#2-1` prints).
+- No variable name, default value, computation, test or printed number changed. The only new output line is the first
+  line of `#2-1c`, `model = <model>: using the form #2-1a` (or `#2-1b`).
+- **Result:** default 14 of 14, `compare.py` 157 and 86 values agree, key_results files byte-identical; bottlebrush and
+  PDI_mode runs 12 of 14 (T4, T8 skipped) as in 6g. README: only the cell references for chain inputs and for the
+  `#2-1c` outputs.

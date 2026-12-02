@@ -14,9 +14,9 @@
    ALL SELF-TESTS PASSED
    ```
 4. §2 입력 폼(#2-1)의 첫 칸은 모델(`model`)입니다. `model`만 `bottlebrush`로 바꾸고 모두 실행하면 bottlebrush demo 데이터(§6.5와 같은 5개 파일)로 전체가 실행됩니다 (아래 "시험해 보기" 2번). demo 데이터는 고른 모델을 따라갑니다. 정규화 피팅이 정하는 것은 χ/χ_s이고 χ = (χ/χ_s) × χ_s인데, χ_s는 입력한 사슬 구조로 계산되므로 선형 데이터를 bottlebrush 구조로(또는 그 반대로) 피팅하면 χ가 틀린 χ_s만큼 어긋나기 때문입니다.
-5. 내 데이터에 쓰려면 #2-1에서 먼저 `model`을 고르고, 그 모델의 사슬 정보(선형: 블록 길이 `N_A`, `N_B`, 반복단위 몰부피 `v_A`, `v_B`, 블록 분산도 `PDI_A`, `PDI_B` / bottlebrush: 구조 `bb_*`), 피팅 설정(`win_lo`, `win_hi`, χ(T)에 쓸 최저 온도 `T_min_chiT`, q 범위), 데이터 위치(URL, Google Drive, 업로드)를 바꾸고 다시 모두 실행합니다. 데이터는 배경을 뺀 것이어야 하고, 파일 이름에 온도가 들어가야 합니다 (예: `T150C.csv`, `sampleA_T204C_A.csv`; 열: q, I, sigma).
-   - **블록 분산도 (`PDI_mode`, 모델 칸 바로 아래)**: `block PDIs`(기본)는 입력한 블록 PDI를 그대로 씁니다. `first block + total`은 첫 블록 PDI와 전체 PDI로 둘째 블록 PDI를 계산하고(계산값을 출력하며 폼의 둘째 블록 PDI는 무시), 두 블록 길이가 서로 독립(순차 리빙 중합)일 때의 관계 PDI − 1 = (PDI_A − 1)·w_A² + (PDI_B − 1)·w_B²를 씁니다 (w: 블록의 **무게** 분율; Lynd & Hillmyer, *Macromolecules* 2005, 38, 8803, DOI 10.1021/ma051025r, Lee 2023 SI Table S1 각주 1). 선형은 `PDI_total`, `M0_A`, `M0_B`(반복단위 g/mol, 기본값 styrene 104.15, MMA 100.12), bottlebrush는 `bb_PDI_total`, `bb_M_mm_A`, `bb_M_mm_B`(macromonomer g/mol)를 씁니다.
-   - **bottlebrush 백본 분산도**: `bb_PDI_A`, `bb_PDI_B`(기본 1.0 = 단분산 백본)는 각 블록 백본 길이의 분산도입니다. macromonomer(측쇄)는 단분산이라고 가정합니다. 그러면 블록 질량이 백본 단위 수에 비례하므로 GPC로 잰 블록 PDI가 백본 길이의 분산도가 됩니다 (macromonomer PDI는 쓰지 않음).
+5. 내 데이터에 쓰려면 #2-1에서 먼저 `model`을 고르고, 그 모델의 폼에 사슬 정보(#2-1a 선형: 블록 길이 `N_A`, `N_B`, 반복단위 몰부피 `v_A`, `v_B`, 블록 분산도 `PDI_A`, `PDI_B` / #2-1b bottlebrush: 구조 `bb_*`)를 넣고, #2-1에서 피팅 설정(`win_lo`, `win_hi`, χ(T)에 쓸 최저 온도 `T_min_chiT`, q 범위)과 데이터 위치(URL, Google Drive, 업로드)를 바꾸고 다시 모두 실행합니다. 데이터는 배경을 뺀 것이어야 하고, 파일 이름에 온도가 들어가야 합니다 (예: `T150C.csv`, `sampleA_T204C_A.csv`; 열: q, I, sigma).
+   - **블록 분산도 (`PDI_mode`, 모델 칸 바로 아래)**: `block PDIs`(기본)는 입력한 블록 PDI를 그대로 씁니다. `first block + total`은 첫 블록 PDI와 전체 PDI로 둘째 블록 PDI를 계산하고(계산값을 출력하며 폼의 둘째 블록 PDI는 무시), 두 블록 길이가 서로 독립(순차 리빙 중합)일 때의 관계 PDI − 1 = (PDI_A − 1)·w_A² + (PDI_B − 1)·w_B²를 씁니다 (w: 블록의 **무게** 분율; Lynd & Hillmyer, *Macromolecules* 2005, 38, 8803, DOI 10.1021/ma051025r, Lee 2023 SI Table S1 각주 1). 선형은 #2-1a의 `PDI_total`, `M0_A`, `M0_B`(반복단위 g/mol, 기본값 styrene 104.15, MMA 100.12), bottlebrush는 #2-1b의 `bb_PDI_total`, `bb_M_mm_A`, `bb_M_mm_B`(macromonomer g/mol)를 씁니다.
+   - **bottlebrush 백본 분산도**: #2-1b의 `bb_PDI_A`, `bb_PDI_B`(기본 1.0 = 단분산 백본)는 각 블록 백본 길이의 분산도입니다. macromonomer(측쇄)는 단분산이라고 가정합니다. 그러면 블록 질량이 백본 단위 수에 비례하므로 GPC로 잰 블록 PDI가 백본 길이의 분산도가 됩니다 (macromonomer PDI는 쓰지 않음).
    - **배경 (`bg_method`, #3-2)**: 피팅 전 점검(피크 높이와 폭)에만 쓰입니다. 피팅(§4)은 배경을 빼지 않으며 배경을 뺀 데이터를 가정합니다. `none`(기본; 이미 배경을 뺀 데이터, 문헌과 demo처럼), `high-q median`(q > 0.9 q_max 점들의 중앙값을 평평한 배경으로; 원자료를 빠르게 볼 때), `A/q^2 + B`(q > 0.6 q_max 꼬리를 피팅해 B를 배경으로; 꼬리가 기울어진 원자료). 1/I_max에서 구한 T_s는 이 선택에 따라 달라집니다.
 
 실행 결과 미리 보기: 실행하지 않고 출력을 보려면 [`docs/example_run.ipynb`](docs/example_run.ipynb) (로컬 실행 결과).
@@ -103,7 +103,7 @@ T4와 T8은 선형 모델의 demo 데이터를 시험하므로 이 설정에서�
 
 ### 3. `PDI_mode`만 first block + total로 바꾸고 모두 실행
 
-#2-1에서 `PDI_mode`만 `first block + total`로 바꾸고(다른 칸은 기본값: `PDI_A` = 1.05, `PDI_total` = 1.06, `M0_A` = 104.15, `M0_B` = 100.12) → 모두 실행. SM21의 둘째 블록 PDI를 첫 블록 PDI와 전체 PDI(Woo 2017 Table 1의 1.06)로 계산합니다. #2-1 출력:
+#2-1에서 `PDI_mode`만 `first block + total`로 바꾸고(#2-1a의 다른 칸은 기본값: `PDI_A` = 1.05, `PDI_total` = 1.06, `M0_A` = 104.15, `M0_B` = 100.12) → 모두 실행. SM21의 둘째 블록 PDI를 첫 블록 PDI와 전체 PDI(Woo 2017 Table 1의 1.06)로 계산합니다. #2-1c 출력:
 ```
 PDI_mode = first block + total: w_A = 0.50006 (weight fraction), PDI_A = 1.05, PDI_total = 1.06 -> PDI_B = 1.19003  (PDI_B = 1.19 of the form is ignored)
 ```
@@ -128,7 +128,7 @@ WARNING: possible q-unit mismatch for T200C.dat (peak at 3.52 nm^-1, median 0.35
 WARNING: possible q-unit mismatch for T208C.csv (peak at 3.5 nm^-1, median 0.351 nm^-1) - check q_unit_user
 ```
 
-`url_list`를 비운 경우의 #2-1 출력:
+`url_list`를 비운 경우의 #2-1c 출력:
 ```
 demo = True, drive = False, upload = True, q unit of user files = A^-1, fit range 0.0-100.0 nm^-1, window 0.8-1.25 q*, chi(T) uses T >= 0.0 C
 ```
@@ -168,7 +168,7 @@ skipped: 1 file(s) (0 download failed, 1 could not be read)
 
 2번과 같은 데이터를 `examples/`의 파일에서 URL로 읽는 추가 시험입니다. 기본 목록이 아닌 `url_list`는 bottlebrush 모델에서도 그대로 읽습니다.
 
-#2-1에서 `use_demo` 해제, `url_list`에 다음 5개 URL을 쉼표로 이어 넣고, `model`을 `bottlebrush`로 (구조는 기본값 60/60/30/30, `bb_b_sc` = 0.7) → 모두 실행.
+#2-1에서 `use_demo` 해제, `url_list`에 다음 5개 URL을 쉼표로 이어 넣고, `model`을 `bottlebrush`로 (#2-1b의 구조는 기본값 60/60/30/30, `bb_b_sc` = 0.7) → 모두 실행.
 ```
 https://raw.githubusercontent.com/Sungjun-star/RPA-fitting-SAXS/main/examples/bb_T150C.csv, https://raw.githubusercontent.com/Sungjun-star/RPA-fitting-SAXS/main/examples/bb_T170C.csv, https://raw.githubusercontent.com/Sungjun-star/RPA-fitting-SAXS/main/examples/bb_T190C.csv, https://raw.githubusercontent.com/Sungjun-star/RPA-fitting-SAXS/main/examples/bb_T210C.csv, https://raw.githubusercontent.com/Sungjun-star/RPA-fitting-SAXS/main/examples/bb_T230C.csv
 ```
@@ -211,7 +211,7 @@ T4와 T8은 선형 모델의 demo 데이터를 시험하므로 이 설정에서�
 | § | 내용 |
 |---|---|
 | 1 | 모델: 블록 분산도를 포함한 선형 diblock RPA (Woo 2017)와 정규화 피팅 함수 (Lee 2023), bottlebrush(Gaussian comb) RPA(백본 분산도 포함), 첫 블록 PDI와 전체 PDI로 둘째 블록 PDI 계산, 모델 자체 검증 (T1, T2; Leibler 식은 검증용) |
-| 2 | 데이터: 입력 폼(첫 칸 모델 선택과 `PDI_mode`, 이어서 선형 사슬 / bottlebrush 구조 / 피팅 설정 / 데이터 위치), 두 모델의 demo 데이터 생성(SM21 선형, §6.5 bottlebrush; demo는 고른 모델을 따름), 여러 출처에서 파일 수집 |
+| 2 | 데이터: 입력 폼(#2-1 모델 선택과 `PDI_mode`, 피팅 설정, 데이터 위치 / #2-1a 선형 사슬 / #2-1b bottlebrush 구조 / #2-1c 입력 점검), 두 모델의 demo 데이터 생성(SM21 선형, §6.5 bottlebrush; demo는 고른 모델을 따름), 여러 출처에서 파일 수집 |
 | 3 | **피팅 전 점검**: 1/I_max, FWHM², d = 2π/q*를 1/T에 대해 보고 평균장 예측과 비교 (모델 없이) |
 | 4 | 파일별 정규화 피팅(선형 또는 bottlebrush, 0.80–1.25 q*) → 같은 피팅을 두 방식으로 그린 그림(정규화 / 측정값 그대로) → χ(T) |
 | 5 | **피팅 후 점검**: χ가 spinodal 한계에 닿는지, T_s가 서로 맞는지 → 최종 판정 |
