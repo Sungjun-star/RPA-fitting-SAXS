@@ -7,7 +7,7 @@
 ## 실행 방법
 
 1. 위의 **Open in Colab** 버튼을 누르거나, Colab에서 `saxs_rpa_fit.ipynb`를 엽니다.
-2. **런타임 ▸ 모두 실행**을 누릅니다. 입력할 것은 없습니다 (기본 모델은 `linear`). 첫 코드 셀(#1-1)이 numpy, scipy, matplotlib를 자동으로 설치하고(`%pip install`, `requirements.txt`와 같은 패키지), 노트북이 합성 데이터(Woo 2017의 SM21 PS-b-PMMA 조건, 190–210 °C)를 직접 만들고, 이 저장소의 `examples/` 파일 3개를 URL로 읽습니다. 맨 아래 셀이 전체 실행 시간을 출력합니다. Colab에서는 `total run time: 58.8 s`였고, 여기에 런타임 준비(연결과 패키지 확인) 시간이 더해집니다.
+2. **런타임 ▸ 모두 실행**을 누릅니다. 입력할 것은 없습니다 (기본 모델은 `linear`). 첫 코드 셀(#1-1)이 numpy, scipy, matplotlib를 자동으로 설치하고(`%pip install`, `requirements.txt`와 같은 패키지), 노트북이 합성 데이터(Woo 2017의 SM21 PS-b-PMMA 조건, 190–210 °C)를 직접 만들고, 이 저장소의 `examples/` 파일 3개를 URL로 읽습니다. 맨 아래 셀이 전체 실행 시간을 출력합니다. Colab에서는 `total run time: 59.2 s`였고, 여기에 런타임 준비(연결과 패키지 확인) 시간이 더해집니다.
 3. 맨 아래 셀(#7-14)에 다음 두 줄이 나오면 정상입니다.
    ```
    14 of 14 self-tests passed
@@ -288,7 +288,7 @@ DOI로 존재와 서지만 확인한 문헌 (식은 본문과 대조하지 않�
 - 이 노트북은 Claude Code가 이전 코드를 보지 않고 명세서만으로 다시 작성했습니다.
 - `reference/compare.py`가 노트북의 결과 파일을 정답지와 비교합니다: `outputs/key_results.json` ↔ `reference/golden.json` (값 157개), `outputs/key_results_bb.json` ↔ `reference/golden_bb.json` (값 86개). 현재 결과는 둘 다 `ALL VALUES AGREE WITH THE REFERENCE`입니다.
 - 각 단계의 결과는 claude.ai에서 검토했고, 작성자가 승인했습니다. 단계별 결정은 `docs/NOTES.md`에 기록했습니다.
-- 마지막 확인은 Google Colab에서 했습니다: v2(문헌 방식) 노트북의 기본 실행이 `13 of 13 self-tests passed`, `total run time: 58.8 s`였고, `sampleA_T204C_A.csv` 업로드(q 단위 Å⁻¹) 시험도 했습니다.
+- 마지막 확인은 Google Colab에서 했습니다: v3 노트북의 기본 실행이 `14 of 14 self-tests passed`, `total run time: 59.2 s`였습니다. `sampleA_T204C_A.csv` 업로드(q 단위 Å⁻¹) 시험은 v2 노트북으로 했습니다.
 
 ## AI 사용
 
