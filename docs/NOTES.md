@@ -44,6 +44,32 @@
   `run/saxs_rpa_fit_out.ipynb` to `docs/example_run.ipynb` and check it for local paths. `saxs_rpa_fit.ipynb` itself
   stays without outputs.
 
+## v2 (literature mode, phases 6a–6d, `docs/SPEC_v2.md`)
+
+- **Model (§1):** Woo 2017 RPA with block dispersity (Schulz–Zimm, Burger–Ruland `u_br`), `lit_setup`, `gamma_lin`
+  (no factor 2 in G_AB; T1 checks the reduction to Leibler for Đ = 1). Linked block radii, one fitted length R.
+  Leibler `debye_g`/`rpa_F` kept only for T1. Removed: `spinodal`, `structure_factor`, `intensity_model`, `fit_rpa`,
+  `comb_intensity`, `fit_comb`; `comb_F` uses matrix products.
+- **Fit:** Lee 2023 normalized fit `fit_lit` / `fit_comb_lit`: I/I(q*) in 0.80–1.25 q* around the measured maximum,
+  unweighted `least_squares` started from `PHI_GRID`, error = Jacobian error ⊕ normalization refit with y/(1+rms).
+  No K, no background parameter; the σ column is not used.
+- **Data (§2):** form `N_A, N_B, v_A, v_B, PDI_A, PDI_B, win_lo, win_hi, T_min_chiT` (defaults SM21); demo = SM21,
+  χ = 4.36/T + 0.0365, 190–210 °C (6 files, 726 points, 0.45 % noise); temperature in the file name with the wider rule
+  (`temperature_from_name`, two different temperatures → ValueError). Examples v2 from claude.ai.
+- **Checks (§3–5):** background `none` is the default; `prefit_screen` uses the fit q range; `fit_series(series, setup,
+  q_min, q_max, win, model, bb)`; two figures `results_fit_normalized.png` (Lee) and `results_fit_raw.png` (Woo)
+  replace `results_fit.png`; `chiT_fit(fits, T_min_C)` with open markers for excluded files; `postfit_check(..., setup)`.
+- **Bottlebrush (§6):** background-free comb data, 726 points, 0.45 % noise; comb vs linear give the same rms but χ
+  differs by 13 %; α changes −10.6 % / +14.0 % for b_sc ± 20 %.
+- **Tests:** T1 (spinodal, Woo = Leibler, SM21), T2 (also comb_F vs comb_Sij), T3 (rms < 0.01), T4/T8 (SM21 defaults,
+  T_min_chiT ≤ 190), T5 (+ `BBCP_170C_10s.csv`, `S1_T150C_T170C.csv`), T6/T10 (linear χ / α more than 3σ off),
+  T12/T13 on the demo 190 °C file. Fluctuation example: SM21, G = 0.2. Key results: v2 golden structure;
+  `tests_passed_total` now counts all 13 tests.
+- **Result:** 13 of 13; `compare.py` ALL VALUES AGREE for both files (134 and 86 values).
+- **README (6d):** measured bias of the noisy maximum on the six demo files: (χ_fit − χ_true)/χ_err mean +0.47, range
+  −0.10 … +1.03 (written instead of the "+1σ" in SPEC_v2 §9, as decided by the author). Upload rows were again produced
+  locally by reading the same files by URL. `docs/example_run.ipynb` regenerated from the default run (no local paths).
+
 ## Decisions already applied
 
 - Rule (added in phase 3b, also in `AGENTS.md`): `reference/golden_bb.json` and `examples/bb_*.csv` are references
