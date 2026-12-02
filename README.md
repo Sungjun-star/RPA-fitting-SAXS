@@ -1,19 +1,20 @@
 # RPA-fitting-SAXS
 
-블록공중합체의 무질서 상태(disordered state) SAXS 곡선을 RPA(random phase approximation)로 피팅해 온도별 Flory–Huggins χ와 χ(T) = α/T + β를 구합니다. 피팅은 문헌 방식을 따릅니다: 블록 분산도를 포함한 RPA(Woo 2017)와, 측정된 최댓값으로 나눈 곡선 I(q)/I(q*)를 0.80–1.25 q* 구간에서 맞추는 정규화 피팅(Lee 2023). 피팅 전에 **평균장(mean-field) RPA를 써도 되는 데이터인지 먼저 점검**하고, bottlebrush 블록공중합체용 근사 모델(Gaussian comb RPA)까지 확장했습니다. 내 파일에는 선형(`linear`) 또는 bottlebrush(`bottlebrush`) 모델을 골라 쓸 수 있습니다.
+블록공중합체의 무질서 상태(disordered state) SAXS 곡선을 RPA(random phase approximation)로 피팅해 온도별 Flory–Huggins χ와 χ(T) = α/T + β를 구합니다. 피팅은 문헌 방식을 따릅니다: 블록 분산도를 포함한 RPA(Woo 2017)와, 측정된 최댓값으로 나눈 곡선 I(q)/I(q*)를 0.80–1.25 q* 구간에서 맞추는 정규화 피팅(Lee 2023). 피팅 전에 **평균장(mean-field) RPA를 써도 되는 데이터인지 먼저 점검**하고, bottlebrush 블록공중합체용 근사 모델(Gaussian comb RPA)까지 확장했습니다. 기본 모델은 선형(`linear`)이고, bottlebrush(`bottlebrush`) 모델은 작성자 연구를 위한 확장입니다. 입력 폼의 첫 칸에서 모델을 고릅니다.
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Sungjun-star/RPA-fitting-SAXS/blob/main/saxs_rpa_fit.ipynb)
 
 ## 실행 방법
 
 1. 위의 **Open in Colab** 버튼을 누르거나, Colab에서 `saxs_rpa_fit.ipynb`를 엽니다.
-2. **런타임 ▸ 모두 실행**을 누릅니다. 입력할 것은 없습니다. 첫 코드 셀(#1-1)이 numpy, scipy, matplotlib를 자동으로 설치하고(`%pip install`, `requirements.txt`와 같은 패키지), 노트북이 합성 데이터(Woo 2017의 SM21 PS-b-PMMA 조건, 190–210 °C)를 직접 만들고, 이 저장소의 `examples/` 파일 3개를 URL로 읽습니다. 맨 아래 셀이 전체 실행 시간을 출력합니다. Colab에서는 `total run time: 58.8 s`였고, 여기에 런타임 준비(연결과 패키지 확인) 시간이 더해집니다.
+2. **런타임 ▸ 모두 실행**을 누릅니다. 입력할 것은 없습니다 (기본 모델은 `linear`). 첫 코드 셀(#1-1)이 numpy, scipy, matplotlib를 자동으로 설치하고(`%pip install`, `requirements.txt`와 같은 패키지), 노트북이 합성 데이터(Woo 2017의 SM21 PS-b-PMMA 조건, 190–210 °C)를 직접 만들고, 이 저장소의 `examples/` 파일 3개를 URL로 읽습니다. 맨 아래 셀이 전체 실행 시간을 출력합니다. Colab에서는 `total run time: 58.8 s`였고, 여기에 런타임 준비(연결과 패키지 확인) 시간이 더해집니다.
 3. 맨 아래 셀(#7-13)에 다음 두 줄이 나오면 정상입니다.
    ```
    13 of 13 self-tests passed
    ALL SELF-TESTS PASSED
    ```
-4. 내 데이터에 쓰려면 §2 입력 폼(#2-1)에서 모델(`model`), 사슬 정보(선형: 블록 길이 `N_A`, `N_B`, 반복단위 몰부피 `v_A`, `v_B`, 블록 분산도 `PDI_A`, `PDI_B` / bottlebrush: 구조 `bb_*`), 피팅 구간(`win_lo`, `win_hi`), χ(T)에 쓸 최저 온도(`T_min_chiT`), 데이터 위치(URL, Google Drive, 업로드)를 바꾸고 다시 모두 실행합니다. 데이터는 배경을 뺀 것이어야 하고, 파일 이름에 온도가 들어가야 합니다 (예: `T150C.csv`, `sampleA_T204C_A.csv`; 열: q, I, sigma).
+4. §2 입력 폼(#2-1)의 첫 칸은 모델(`model`)입니다. `model`만 `bottlebrush`로 바꾸고 모두 실행하면 bottlebrush demo 데이터(§6.5와 같은 5개 파일)로 전체가 실행됩니다 (아래 "시험해 보기" 2번). demo 데이터는 고른 모델을 따라갑니다. 정규화 피팅이 정하는 것은 χ/χ_s이고 χ = (χ/χ_s) × χ_s인데, χ_s는 입력한 사슬 구조로 계산되므로 선형 데이터를 bottlebrush 구조로(또는 그 반대로) 피팅하면 χ가 틀린 χ_s만큼 어긋나기 때문입니다.
+5. 내 데이터에 쓰려면 #2-1에서 먼저 `model`을 고르고, 그 모델의 사슬 정보(선형: 블록 길이 `N_A`, `N_B`, 반복단위 몰부피 `v_A`, `v_B`, 블록 분산도 `PDI_A`, `PDI_B` / bottlebrush: 구조 `bb_*`), 피팅 설정(`win_lo`, `win_hi`, χ(T)에 쓸 최저 온도 `T_min_chiT`, q 범위), 데이터 위치(URL, Google Drive, 업로드)를 바꾸고 다시 모두 실행합니다. 데이터는 배경을 뺀 것이어야 하고, 파일 이름에 온도가 들어가야 합니다 (예: `T150C.csv`, `sampleA_T204C_A.csv`; 열: q, I, sigma).
 
 실행 결과 미리 보기: 실행하지 않고 출력을 보려면 [`docs/example_run.ipynb`](docs/example_run.ipynb) (로컬 실행 결과).
 
@@ -30,11 +31,12 @@
 | 입력 (`examples/`) | 하는 방법 | 기대 결과 (요약) |
 |---|---|---|
 | (입력 없음) + `T192C.csv`, `T200C.dat`, `T208C.csv` | 런타임 ▸ 모두 실행 | 파일 9개(demo 6 + URL 3), χ(T) = (4.183 ± 0.128) K/T + (0.03688 ± 0.00027), 경고 없음, `13 of 13 self-tests passed` |
+| (입력 없음), `model` = bottlebrush | `model`만 바꾸고 모두 실행 | demo 파일 5개(bottlebrush), 기본 URL 3개는 건너뜀, χ(T) = (1.677 ± 0.093) K/T − (0.00110 ± 0.00021), 경고 없음, `11 of 13 self-tests passed (2 skipped for these form values)` |
 | `sampleA_T204C_A.csv` | `url_list` 비우기, 업로드, q 단위 Å⁻¹ | 204 °C 파일의 χ = 0.045658 ± 0.000012 (참값 0.045638), R = 4.931 nm, `13 of 13 self-tests passed` |
 | `bad_no_temperature.csv` | 업로드 | 안내 문장과 함께 건너뛰고 계속 실행, `skipped: 1 file(s) (0 download failed, 1 could not be read)` |
-| `bb_T150C.csv` … `bb_T230C.csv` | URL 5개, `model` = bottlebrush | 파일 5개, χ(T) = (1.677 ± 0.093) K/T − (0.00110 ± 0.00021), 경고 없음, `11 of 13 self-tests passed (2 skipped for these form values)` |
+| (선택) `bb_T150C.csv` … `bb_T230C.csv` | `use_demo` 해제, URL 5개, `model` = bottlebrush | 파일 5개(URL), χ(T) = (1.677 ± 0.093) K/T − (0.00110 ± 0.00021), 경고 없음, `11 of 13 self-tests passed (2 skipped for these form values)` |
 
-업로드 두 줄(2번, 3번)의 숫자는 로컬에서 같은 파일을 같은 폼 값으로 **URL로 읽어** 얻었습니다. 그래서 아래 출력의 출처 표시는 `url`이며, Colab에서 업로드하면 같은 자리에 `upload`가 나옵니다 (숫자는 같습니다).
+업로드 두 줄(3번, 4번)의 숫자는 로컬에서 같은 파일을 같은 폼 값으로 **URL로 읽어** 얻었습니다. 그래서 아래 출력의 출처 표시는 `url`이며, Colab에서 업로드하면 같은 자리에 `upload`가 나옵니다 (숫자는 같습니다).
 
 ### 1. 기본 실행 (입력 없음)
 
@@ -59,7 +61,43 @@ ALL SELF-TESTS PASSED
 ```
 (입력값은 α = 4.36 K, β = 0.0365입니다 (Woo 2017). 둘 다 1.5σ 안에 들어옵니다.) §7 안에 나오는 WARNING 줄(요동 예제와 T12)은 시험이 일부러 만드는 예상된 출력입니다. 실제 데이터에 대한 판정은 #3-2와 #5-1에 있으며 경고가 없습니다.
 
-### 2. `sampleA_T204C_A.csv` 업로드 (q 단위 Å⁻¹)
+### 2. `model`만 bottlebrush로 바꾸고 모두 실행
+
+#2-1에서 `model`만 `bottlebrush`로 바꾸고(다른 칸은 기본값 그대로) → 모두 실행. demo 데이터가 모델을 따라 `synthetic_data_bb/`의 bottlebrush 파일 5개(§6.5와 같은 데이터: 60/60/30/30, b_sc = 0.7 nm, b_bb = 1.5 nm, χ = 1.8/T − 0.0014, 150–230 °C)로 바뀌고, 기본 `url_list`의 선형 예제 3개는 쓰지 않습니다. #2-2 출력의 마지막 줄:
+```
+model = bottlebrush: use_demo loads synthetic_data_bb/bb_T*C.csv
+```
+#2-4 출력:
+```
+default linear example URLs are not used with model = bottlebrush
+demo   : 5 file(s)
+url    : 0 file(s)
+drive  : 0 file(s)
+upload : 0 file(s)
+total  : 5 file(s)
+```
+```
+skipped: 0 file(s) (0 download failed, 0 could not be read)
+```
+#3-2, #4-1, #4-2, #5-1 출력:
+```
+PRE-FIT VERDICT: no warning (necessary condition only)
+demo   bb_T150C.csv           T =  150.0 C  chi = 0.002868 +/- 0.000012  chi/chi_s = 0.8549  b_bb = 1.4998 +/- 0.0009 nm  rms = 0.0052  q* = 0.2620 nm^-1  n = 59
+demo   bb_T170C.csv           T =  170.0 C  chi = 0.002682 +/- 0.000019  chi/chi_s = 0.7996  b_bb = 1.5005 +/- 0.0009 nm  rms = 0.0048  q* = 0.2560 nm^-1  n = 58
+demo   bb_T190C.csv           T =  190.0 C  chi = 0.002550 +/- 0.000044  chi/chi_s = 0.7598  b_bb = 1.4982 +/- 0.0018 nm  rms = 0.0082  q* = 0.2600 nm^-1  n = 59
+demo   bb_T210C.csv           T =  210.0 C  chi = 0.002382 +/- 0.000045  chi/chi_s = 0.7101  b_bb = 1.4997 +/- 0.0014 nm  rms = 0.0060  q* = 0.2560 nm^-1  n = 58
+demo   bb_T230C.csv           T =  230.0 C  chi = 0.002226 +/- 0.000045  chi/chi_s = 0.6636  b_bb = 1.5007 +/- 0.0014 nm  rms = 0.0046  q* = 0.2600 nm^-1  n = 59
+alpha = 1.677 +/- 0.093 K,  beta = -0.00110 +/- 0.00021
+FINAL VERDICT: no contradiction with mean-field RPA (necessary condition only)
+```
+χ(T)는 §6의 #6-6 bottlebrush 결과(α = 1.6772 ± 0.0935 K)와 같습니다. 입력값은 α = 1.8 K, β = −0.0014이고 둘 다 1.5σ 안에 들어옵니다. 맨 아래 출력:
+```
+11 of 13 self-tests passed (2 skipped for these form values)
+  skipped: T4, T8
+```
+T4와 T8은 선형 모델의 demo 데이터를 시험하므로 이 설정에서는 건너뜁니다 (실패가 아님). 시험 뒤에는 `model`을 `linear`로 되돌립니다.
+
+### 3. `sampleA_T204C_A.csv` 업로드 (q 단위 Å⁻¹)
 
 #2-1에서 `use_upload` 체크, `q_unit_user`를 `A^-1`로, **`url_list` 칸을 비움** → 모두 실행 → 업로드 창에서 `examples/sampleA_T204C_A.csv` 선택.
 
@@ -92,9 +130,9 @@ url    sampleA_T204C_A.csv    T =  204.0 C  chi = 0.045658 +/- 0.000012  chi/chi
 WARNING: possible q-unit mismatch for sampleA_T204C_A.csv (peak at 0.035 nm^-1, median 0.35 nm^-1) - check q_unit_user
 ```
 
-### 3. `bad_no_temperature.csv` 업로드
+### 4. `bad_no_temperature.csv` 업로드
 
-2번과 같은 방법으로 `examples/bad_no_temperature.csv`를 업로드합니다. 파일 이름에 온도가 없으므로 이 파일만 건너뛰고 노트북은 끝까지 실행됩니다. #2-4 출력 (로컬 확인에서는 `upload` 대신 `url`):
+3번과 같은 방법으로 `examples/bad_no_temperature.csv`를 업로드합니다. 파일 이름에 온도가 없으므로 이 파일만 건너뛰고 노트북은 끝까지 실행됩니다. #2-4 출력 (로컬 확인에서는 `upload` 대신 `url`):
 ```
   skipped file (url) bad_no_temperature.csv -> ValueError: bad_no_temperature.csv: temperature not found in file name (use e.g. T150C.csv)
 ```
@@ -106,7 +144,9 @@ skipped: 1 file(s) (0 download failed, 1 could not be read)
 ```
 맨 아래는 `13 of 13 self-tests passed`입니다. (읽을 수 있는 파일이 하나도 없을 때만 #2-4에서 안내 문장과 함께 멈춥니다.) 파일 이름에 온도가 둘 이상 있으면 (예: `S1_T150C_T170C.csv`) 같은 방식으로 `more than one temperature in file name` 문장과 함께 건너뜁니다.
 
-### 4. bottlebrush 파일 (`model` = bottlebrush)
+### 5. (선택) bottlebrush 파일을 URL로 읽기 (`model` = bottlebrush)
+
+2번과 같은 데이터를 `examples/`의 파일에서 URL로 읽는 추가 시험입니다. 기본 목록이 아닌 `url_list`는 bottlebrush 모델에서도 그대로 읽습니다.
 
 #2-1에서 `use_demo` 해제, `url_list`에 다음 5개 URL을 쉼표로 이어 넣고, `model`을 `bottlebrush`로 (구조는 기본값 60/60/30/30, `bb_b_sc` = 0.7) → 모두 실행.
 ```
@@ -151,11 +191,11 @@ T4와 T8은 선형 모델의 demo 데이터를 시험하므로 이 설정에서�
 | § | 내용 |
 |---|---|
 | 1 | 모델: 블록 분산도를 포함한 선형 diblock RPA (Woo 2017)와 정규화 피팅 함수 (Lee 2023), bottlebrush(Gaussian comb) RPA, 모델 자체 검증 (T1, T2; Leibler 식은 검증용) |
-| 2 | 데이터: 입력 폼(사슬 정보, 피팅 구간, χ(T) 온도 범위, 모델 선택), SM21 demo 데이터 생성, 여러 출처에서 파일 수집 |
+| 2 | 데이터: 입력 폼(첫 칸 모델 선택, 이어서 선형 사슬 / bottlebrush 구조 / 피팅 설정 / 데이터 위치), 두 모델의 demo 데이터 생성(SM21 선형, §6.5 bottlebrush; demo는 고른 모델을 따름), 여러 출처에서 파일 수집 |
 | 3 | **피팅 전 점검**: 1/I_max, FWHM², d = 2π/q*를 1/T에 대해 보고 평균장 예측과 비교 (모델 없이) |
 | 4 | 파일별 정규화 피팅(선형 또는 bottlebrush, 0.80–1.25 q*) → 같은 피팅을 두 방식으로 그린 그림(정규화 / 측정값 그대로) → χ(T) |
 | 5 | **피팅 후 점검**: χ가 spinodal 한계에 닿는지, T_s가 서로 맞는지 → 최종 판정 |
-| 6 | 확장: bottlebrush diblock (근사 모델)과 선형 모델 비교, 측쇄 segment 길이 가정에 대한 민감도, bottlebrush χ(T) 시연 (T10) |
+| 6 | 확장: 같은 bottlebrush 데이터에서 bottlebrush (근사 모델)과 선형 모델 비교, 측쇄 segment 길이 가정에 대한 민감도, bottlebrush χ(T) 시연 (T10) |
 | 7 | 검증: 합성 데이터로 시험 T3–T9, T11, T12(q 단위), T13(시작값과 피팅 구간에 대한 안정성), 요동이 있는 경우의 설명용 예제, 결과 파일 저장, 요약 |
 
 ## 결과 (합성 데이터 시험)
