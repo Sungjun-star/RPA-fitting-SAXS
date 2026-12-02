@@ -1,11 +1,12 @@
 # AGENTS.md — rules for any coding agent working in this repository
 
 Project: course term project "RPA-fitting-SAXS" (Google Colab notebook). Author: 2026020483 이성준.
-The specification is `docs/SPEC.md`. The work plan is `docs/PLAN.md`. Follow them.
+The specification is `docs/SPEC_v2.md` (literature mode; it overrides `docs/SPEC.md`, `docs/SPEC_bb.md` and
+`docs/NOTES.md` where they disagree). The work plan is `docs/PLAN_v2.md`. Follow them.
 
 ## Data
 - Use **synthetic data only**. Never add, copy or read experimental data. Never read files outside this repository folder.
-- Do not change `examples/` unless the user asks.
+- Do not change `examples/` unless the user asks. The v2 example files come from claude.ai; never regenerate them.
 
 ## Reference and tests (do not weaken)
 - Never edit `reference/golden.json` or `reference/compare.py`.
@@ -28,5 +29,5 @@ The specification is `docs/SPEC.md`. The work plan is `docs/PLAN.md`. Follow the
 - Never commit `.venv/`, `run/`, API keys or credentials.
 
 ## Reporting (end of every phase)
-- Which tests printed PASS (T1–T9), the output of `python reference/compare.py outputs/key_results.json` if available,
+- Which tests printed PASS (T1–T13), the output of `python reference/compare.py outputs/key_results.json` if available,
   files changed, and anything you were unsure about. Say clearly when something was not checked.

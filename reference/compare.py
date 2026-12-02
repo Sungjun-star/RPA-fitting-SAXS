@@ -1,6 +1,9 @@
 """Compare a new implementation's key results with the golden reference.
 
 Usage:  python reference/compare.py outputs/key_results.json [reference/golden.json]
+        python reference/compare.py outputs/key_results_bb.json reference/golden_bb.json
+
+Version 2 (literature mode, Woo 2017 / Lee 2023).
 
 Each number is checked with a tolerance chosen by what it is (see RULES below).
 A difference is NOT automatically a bug in the new code: decide which one is right
@@ -19,11 +22,19 @@ RULES = [
     ("at_spinodal_limit", ("exact",)),
     ("prefit_warn", ("exact",)),
     ("final_warn", ("exact",)),
+    ("n_points", ("exact",)),
     (".n", ("exact",)),
     ("pair_count_max_rel_err", ("below", 1e-10)),
-    ("linear_limit_max_rel_diff", ("below", 0.01)),
+    ("woo_vs_leibler", ("below", 1e-10)),
+    ("comb_linear_limit_max_rel_diff", ("below", 0.01)),
+    ("start_max_rel_diff", ("below", 1e-4)),
+    ("win_max_dev_in_sigma", ("below", 3.0)),
     ("chiN_s", ("rel", 1e-6, 0.0)),
-    ("qstar_Rg", ("rel", 1e-4, 0.0)),
+    ("chiNbar_s", ("rel", 1e-6, 0.0)),
+    ("qstar_R", ("rel", 1e-6, 0.0)),
+    ("Nbar", ("rel", 1e-9, 0.0)),
+    ("f1", ("rel", 1e-9, 0.0)),
+    ("q_star", ("rel", 1e-9, 0.0)),         # measured maximum: a grid value, must be identical
     ("Ts_", ("rel", 0.0, 0.05)),            # temperatures in C: within 0.05 K
     ("p_curvature", ("rel", 1e-3, 1e-6)),
     ("qstar_change_pct", ("rel", 1e-3, 1e-6)),
@@ -31,7 +42,7 @@ RULES = [
     ("prefit_demo.Imax", ("rel", 1e-6, 0.0)),
     ("prefit_demo.fwhm", ("rel", 1e-6, 0.0)),
     ("_err", ("rel", 1e-2, 0.0)),           # uncertainties: 1 %
-    ("", ("rel", 1e-3, 1e-9)),              # everything else (fitted values): 0.1 %
+    ("", ("rel", 1e-3, 1e-9)),              # everything else (fitted values, rms): 0.1 %
 ]
 
 def rule_for(path):
