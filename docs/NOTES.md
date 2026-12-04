@@ -156,3 +156,26 @@
   max relative difference 6.5e-14 (linear) and 4.3e-15 (bottlebrush). No file was changed. The fallback therefore uses
   data equal to the examples to round-off, not byte copies; key results are computed from `synthetic_data/` and are
   unaffected.
+
+## v6 (phase 9a, `docs/SPEC_v6.md`)
+
+- **Goal:** the evaluator uses the notebook like a real user: chooses the model, enters the chain and uploads the files
+  (several files or one .zip). `Run all` must still always finish: empty fields fall back to the example values and
+  files, each fallback printing one line.
+- **Changes:** `#2-1`, `#2-1a`, `#2-1b` replaced by the SPEC §2 forms (`model = "choose"`, chain and structure fields 0,
+  `use_examples` off, `use_upload` on). `#2-1c`: the SPEC §3 block replaces the cell's first two lines (comment and the
+  "using the form" print). The SPEC text said "insert after the first comment line", which would have printed that line
+  twice (author's decision). `#2-4`: `import zipfile`; `load_examples()`, upload with .zip unpacking and the
+  ImportError / cancel handling, fallback to the example files when nothing was loaded, `example_set_used`. `#7-2` and
+  `#7-6`: T4/T8 condition uses `example_set_used`, new SKIPPED texts. Markdown: cell 0 "How to run", section 2 Sources,
+  Model paragraph (fields 0 by default, partial entry = AssertionError), "Why the demo follows the model" ("(or as the
+  fallback)", author's decision), the sentence under the section 7 table.
+- **Result (local, upload skipped -> fallback):** (a) default: `model not chosen -> linear ...`,
+  `linear chain not entered (all 0) -> example chain SM21 ...`, `upload works only in Google Colab - skipped`,
+  `no data file was loaded -> reading the example files ...`, `examples : 9 file(s)`,
+  `alpha = 4.183 +/- 0.128 K,  beta = 0.03688 +/- 0.00027`, 14 of 14. (b) bottlebrush: structure and three PDI
+  fallback lines, `examples : 5 file(s)`, `alpha = 1.677 +/- 0.093 K,  beta = -0.00110 +/- 0.00021`, 12 of 14 (T4, T8
+  skipped). (c) linear with the SM21 chain entered: no fallback line in `#2-1c`, 14 of 14. (d) only `N_A = 100`: stops
+  in `#2-1c` with `AssertionError: #2-1a: fill all of ['N_A', 'N_B', 'v_A', 'v_B', 'PDI_A', 'PDI_B'] or leave them
+  all 0 (still 0: ['N_B', 'v_A', 'v_B', 'PDI_A', 'PDI_B'])`. `compare.py` 160 of 160 and 86 of 86 values agree;
+  `outputs/key_results*.json` byte-identical to v5. The upload itself (files and .zip in Colab) was not tested locally.
