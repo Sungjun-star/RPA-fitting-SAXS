@@ -7,7 +7,7 @@
 ## 실행 방법
 
 1. 위의 **Open in Colab** 버튼을 누르거나, Colab에서 `saxs_rpa_fit.ipynb`를 엽니다.
-2. **런타임 ▸ 모두 실행**을 누릅니다. 입력할 것은 없습니다 (기본 모델은 `linear`). 첫 코드 셀(#1-1)이 numpy, scipy, matplotlib를 자동으로 설치하고(`%pip install`, `requirements.txt`와 같은 패키지), 노트북이 합성 데이터(Woo 2017의 SM21 PS-b-PMMA 조건, 190–210 °C)를 직접 만들고, 이 저장소의 `examples/` 파일 3개를 URL로 읽습니다. 맨 아래 셀이 전체 실행 시간을 출력합니다. Colab에서는 `total run time: 59.2 s`였고, 여기에 런타임 준비(연결과 패키지 확인) 시간이 더해집니다.
+2. **런타임 ▸ 모두 실행**을 누릅니다. 입력할 것은 없습니다 (기본 모델은 `linear`). 첫 코드 셀(#1-1)이 numpy, scipy, matplotlib를 자동으로 설치하고(`%pip install`, `requirements.txt`와 같은 패키지), 노트북이 합성 데이터(Woo 2017의 SM21 PS-b-PMMA 조건, 190–210 °C)를 직접 만들고, 이 저장소의 `examples/` 파일 3개를 URL로 읽습니다. 맨 아래 셀이 전체 실행 시간을 출력합니다. Colab에서는 `total run time: 74.8 s`였고, 여기에 런타임 준비(연결과 패키지 확인) 시간이 더해집니다.
 3. 맨 아래 셀(#7-14)에 다음 두 줄이 나오면 정상입니다.
    ```
    14 of 14 self-tests passed
@@ -284,11 +284,11 @@ DOI로 존재와 서지만 확인한 문헌 (식은 본문과 대조하지 않�
 
 ## 개발 방식과 검증
 
-- 첫 구현과 명세서 `docs/SPEC.md`(추가분 `docs/SPEC_bb.md`), 문헌 방식으로 바꾼 명세서 `docs/SPEC_v2.md`(분산도 추가분 `docs/SPEC_v3.md`), 정답지 `reference/golden.json`(`reference/golden_bb.json`)은 claude.ai에서 만들었습니다.
+- 첫 구현과 명세서 `docs/SPEC.md`(추가분 `docs/SPEC_bb.md`), 문헌 방식으로 바꾼 명세서 `docs/SPEC_v2.md`(분산도 추가분 `docs/SPEC_v3.md`, 반올림 오차 수정 `docs/SPEC_v4.md`), 정답지 `reference/golden.json`(`reference/golden_bb.json`)은 claude.ai에서 만들었습니다.
 - 이 노트북은 Claude Code가 이전 코드를 보지 않고 명세서만으로 다시 작성했습니다.
-- `reference/compare.py`가 노트북의 결과 파일을 정답지와 비교합니다: `outputs/key_results.json` ↔ `reference/golden.json` (값 157개), `outputs/key_results_bb.json` ↔ `reference/golden_bb.json` (값 86개). 현재 결과는 둘 다 `ALL VALUES AGREE WITH THE REFERENCE`입니다.
+- `reference/compare.py`가 노트북의 결과 파일을 정답지와 비교합니다: `outputs/key_results.json` ↔ `reference/golden.json` (값 160개), `outputs/key_results_bb.json` ↔ `reference/golden_bb.json` (값 86개). 현재 결과는 둘 다 `ALL VALUES AGREE WITH THE REFERENCE`입니다.
 - 각 단계의 결과는 claude.ai에서 검토했고, 작성자가 승인했습니다. 단계별 결정은 `docs/NOTES.md`에 기록했습니다.
-- 마지막 확인은 Google Colab에서 했습니다: v3 노트북의 기본 실행이 `14 of 14 self-tests passed`, `total run time: 59.2 s`였습니다. `sampleA_T204C_A.csv` 업로드(q 단위 Å⁻¹) 시험은 v2 노트북으로 했습니다.
+- 마지막 확인은 Google Colab에서 했습니다: v4 노트북의 기본 실행이 `14 of 14 self-tests passed`, `total run time: 74.8 s`였습니다. `sampleA_T204C_A.csv` 업로드(q 단위 Å⁻¹) 시험은 v2 노트북으로 했습니다.
 
 ## AI 사용
 
@@ -301,7 +301,7 @@ DOI로 존재와 서지만 확인한 문헌 (식은 본문과 대조하지 않�
 | 작성자 | 단계마다 계획과 diff 승인, GitHub Desktop으로 commit·push, Google Colab 최종 실행 확인 |
 
 검증 방법
-- 같은 계산을 두 번 독립적으로 구현했습니다. claude.ai의 기준 구현이 만든 값(`reference/golden.json` 157개, `golden_bb.json` 86개)과 노트북 값이 `reference/compare.py`의 허용 오차 안에서 모두 일치합니다. 노트북에는 자체 시험 14개가 있습니다.
+- 같은 계산을 두 번 독립적으로 구현했습니다. claude.ai의 기준 구현이 만든 값(`reference/golden.json` 160개, `golden_bb.json` 86개)과 노트북 값이 `reference/compare.py`의 허용 오차 안에서 모두 일치합니다. 노트북에는 자체 시험 14개가 있습니다.
 - AI가 정답지나 시험 기준을 고치지 못하게 규칙 파일(`AGENTS.md`)에 적었고, 값이 다르면 코드를 고치기 전에 작성자가 판단했습니다.
 
 AI 결과를 그대로 쓰지 않고 바로잡은 예
