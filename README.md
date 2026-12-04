@@ -271,8 +271,8 @@ T4와 T8은 선형 모델의 demo 데이터를 시험하므로 이 설정에서�
 ## 참고문헌
 
 피팅 방식과 demo 조건의 출처:
-- S. Woo, Y. D. Shin, Y. Han, Y. Choe, J. Huh, J. Bang, J. Cho, *ACS Macro Lett.* 2017, 6, 1386 (+ SI). DOI 10.1021/acsmacrolett.7b00856 — 블록 분산도를 포함한 RPA (SI eqs 3, 10–12), SM21 조건과 χ_SM
-- Y. Lee *et al.*, *Polymers* 2023, 15, 2915 (+ SI). DOI 10.3390/polym15132915 — 정규화 피팅 함수, 0.80–1.25 q* 피팅 구간, 평균장 온도 범위의 χ(T)
+- S. Woo, S. Jo, D. Y. Ryu, S.-H. Choi, Y. Choe, A. Khan, J. Huh, J. Bang, "Molecular Tailoring of Poly(styrene-b-methyl methacrylate) Block Copolymer Toward Perpendicularly Oriented Nanodomains with Sub-10 nm Features", *ACS Macro Lett.* 2017, 6, 1386 (+ SI). DOI 10.1021/acsmacrolett.7b00856 — 블록 분산도를 포함한 RPA (SI eqs 3, 10–12), SM21 조건과 χ_SM
+- S.-I. Lee, M.-G. Seo, J. Huh, H.-j. Paik, "Effective Interaction between Homo- and Heteropolymer Block of Poly(n-butyl acrylate)-b-poly(methyl methacrylate-r-styrene) Diblock Copolymers", *Polymers* 2023, 15, 2915 (+ SI). DOI 10.3390/polym15132915 — 정규화 피팅 함수, 0.80–1.25 q* 피팅 구간, 평균장 온도 범위의 χ(T)
 
 본문과 대조한 문헌:
 - H. Liang, Z. Wang, A. V. Dobrynin, *Macromolecules* 2019, 52, 5555–5562. DOI 10.1021/acs.macromol.9b01034

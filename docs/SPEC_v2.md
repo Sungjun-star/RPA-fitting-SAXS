@@ -2,9 +2,9 @@
 
 This document changes the notebook to the fitting procedure of the literature the course professor co-authored:
 
-- Woo, S.; Shin, Y. D.; Han, Y.; Choe, Y.; Huh, J.; Bang, J.; Cho, J. *ACS Macro Lett.* **2017**, 6, 1386 (+ SI).
+- S. Woo, S. Jo, D. Y. Ryu, S.-H. Choi, Y. Choe, A. Khan, J. Huh, J. Bang, "Molecular Tailoring of Poly(styrene-b-methyl methacrylate) Block Copolymer Toward Perpendicularly Oriented Nanodomains with Sub-10 nm Features", *ACS Macro Lett.* **2017**, 6, 1386 (+ SI).
   DOI 10.1021/acsmacrolett.7b00856 — RPA for block copolymers with block dispersity (SI eqs 3, 10–12).
-- Lee, Y. *et al.* *Polymers* **2023**, 15, 2915 (+ SI). DOI 10.3390/polym15132915 — normalized fitting function
+- Lee, S.-I.; Seo, M.-G.; Huh, J.; Paik, H.-j. *Polymers* **2023**, 15, 2915 (+ SI). DOI 10.3390/polym15132915 — normalized fitting function
   F(q) = N_min/[Γ(q) − 2χ], fit of I(q)/I(q*) in 0.80–1.25 q*, χ(T) from the mean-field temperature range only.
 
 **Scope.** Everything in `docs/SPEC.md`, `docs/SPEC_bb.md` and `docs/NOTES.md` still holds **unless this document changes
