@@ -2,16 +2,16 @@
 
 블록공중합체의 무질서 상태(disordered state) SAXS 곡선을 RPA(random phase approximation)로 피팅해 온도별 Flory–Huggins χ와 χ(T) = α/T + β를 구하는 Colab 노트북입니다.
 
-- **왜 만들었나**: 작성자는 bottlebrush 블록공중합체를 합성해 같은 조성의 선형 블록공중합체와 상분리 거동이 어떻게 다른지 연구합니다. 두 구조를 비교하려면 χ를 같은 기준으로 구해야 하는데, 온도별 SAXS 파일을 하나씩 손으로 피팅하기 번거롭고, bottlebrush용 모델은 쉽게 쓸 도구가 없었습니다.
-- **무엇을 하나**: 여러 곳에 흩어진 온도별 파일을 모아, 평균장 RPA를 써도 되는 데이터인지 먼저 점검하고, 문헌 방식(Woo 2017의 블록 분산도 RPA, Lee 2023의 정규화 피팅)으로 피팅해 χ(T)까지 구합니다.
-- **모델**: 선형 diblock(기본)과 bottlebrush diblock(Gaussian comb RPA [4], 작성자 연구를 위한 확장). 입력 폼의 첫 칸에서 고릅니다.
+- **왜 만들었나**: 작성자는 bottlebrush 블록공중합체를 합성해 같은 조성의 선형 블록공중합체와 상분리 거동이 어떻게 다른지 연구합니다. 두 구조를 비교하려면 χ를 같은 기준으로 구해야 하는데, 온도별 SAXS 파일을 하나씩 손으로 피팅하기 번거롭고, 피팅하는 프로그램이 있긴 하나 사용법을 익혀야 하는 상황입니다.
+- **무엇을 하나**: 온도별 SAXS 파일을 모아, 평균장 RPA를 써도 되는 데이터인지 먼저 점검하고, 문헌 방식(polydispersity를 고려한 RPA, I(q)/Im 정규화)으로 피팅해 χ(T)까지 구합니다.
+- **모델**: 선형 diblock(기본)을 main model로 하고 향후 실제 연구에 적용하기 위해 bottlebrush diblock(Gaussian comb RPA)을 직접 설계하였습니다.
 
 [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Sungjun-star/RPA-fitting-SAXS/blob/main/saxs_rpa_fit.ipynb)
 
 ## 실행 방법
 
 1. 위의 **Open in Colab** 버튼을 누릅니다.
-2. **런타임 ▸ 모두 실행**을 누릅니다. 입력할 것은 없습니다. 첫 셀이 패키지를 설치하고, 노트북이 합성 데이터를 만들고 `examples/` 파일 3개를 URL로 읽습니다. Colab에서 약 75초 걸렸습니다 (`total run time: 74.8 s`, 런타임 연결 시간 제외).
+2. **런타임 ▸ 모두 실행**을 누릅니다. 입력값은 모두 입력이 되어있습니다. 첫 셀이 패키지를 설치하고, 노트북이 합성 데이터를 만들고 `examples/` 파일 3개를 URL로 읽습니다. Colab에서 약 75초 걸렸습니다 (`total run time: 74.8 s`, 런타임 연결 시간 제외).
 3. 맨 아래 셀(#7-14)에 다음 두 줄이 나오면 정상입니다.
    ```
    14 of 14 self-tests passed
