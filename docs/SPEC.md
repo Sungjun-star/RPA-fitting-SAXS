@@ -230,4 +230,4 @@ final_warn}`, `tests_passed`. Plain floats/ints/bools only.
 Use the course template headings (Korean): 작업명, one-paragraph description, 실행 방법, 필요한 것 (packages; API 키: 필요 없음;
 internet only for the URL examples), 시험해 보기 (table: input in `examples/` → expected result), 수업 키워드
 (Dispersion, Democratization, Automation), then 노트북 구성, 데이터 (synthetic only), 한계, 참고문헌, AI 사용, and
-`작성자: 2026020483 이성준`. `docs/README_draft.md` is a draft to adapt; update every number from your own run.
+`작성자: 2026020483 이성준`. `docs/README_draft.md` (the draft was removed after the README was finished) is a draft to adapt; update every number from your own run.

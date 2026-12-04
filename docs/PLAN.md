@@ -87,7 +87,7 @@ copy key_results.json, re-run compare.py, and report the full output. Wait for m
 ## 단계 5 — README와 그림, 마무리
 
 ```text
-Phase 5. Write README.md from docs/README_draft.md following docs/SPEC.md section 10. Update every number from
+Phase 5. Write README.md from docs/README_draft.md (the draft was removed after the README was finished) following docs/SPEC.md section 10. Update every number from
 the current run (outputs/key_results.json and the notebook output). Copy these figures from run/ to figures/:
 results_chiT.png, bottlebrush_fit.png, prefit_check_fluct.png, prefit_check.png, results_fit.png,
 validation_single_fit.png. Make sure the notebook in the repository has no saved outputs (clear outputs).
