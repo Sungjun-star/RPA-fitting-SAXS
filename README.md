@@ -10,31 +10,37 @@
 
 ## 실행 방법
 
+실제 사용자처럼 모델을 고르고, 사슬 정보를 넣고, 파일을 올려 분석합니다.
+
 1. 위의 **Open in Colab** 버튼을 누릅니다.
-2. **런타임 ▸ 모두 실행**을 누릅니다. 입력할 것은 없습니다. 첫 셀이 패키지를 설치하고, 이 저장소 `examples/`의 예제 파일 9개를 GitHub에서 읽습니다. 사용자 파일을 주소로 읽을 때와 같은 방식입니다. Colab에서 약 75초 걸렸습니다 (`total run time: 74.8 s`, 런타임 연결 시간 제외).
-3. 맨 아래 셀(#7-14)에 다음 두 줄이 나오면 정상입니다.
+2. **#2-1**에서 `model`을 고르고, 그 모델의 폼(**#2-1a** 선형 / **#2-1b** bottlebrush)에 사슬 정보를 넣습니다. 예제 데이터의 값은 아래 "시험해 보기" 1번에 있습니다.
+3. **런타임 ▸ 모두 실행**을 누르면 #2-4에서 업로드 창이 열립니다. 분석할 파일을 고릅니다. 여러 파일을 한 번에 고르거나 zip 파일 하나를 올려도 됩니다. 예제 파일은 이 저장소의 `examples/SM21_linear_9files.zip`(선형)과 `examples/bottlebrush_5files.zip`(bottlebrush)을 열고 **Download raw file**로 내려받습니다.
+4. 맨 아래 셀(#7-14)에 다음 줄이 나오면 정상입니다.
    ```
    14 of 14 self-tests passed
    ALL SELF-TESTS PASSED
    ```
 
-실행하지 않고 결과를 보려면 [`docs/example_run.ipynb`](docs/example_run.ipynb)를 엽니다.
+- **입력을 건너뛰어도 끝까지 돕니다**: `model`을 `choose`로 두거나 사슬 칸을 0으로 두면 예제 값(Woo 2017의 SM21)을 쓰고, 업로드 창에서 아무것도 올리지 않으면 예제 파일을 GitHub에서 읽습니다. 그때마다 출력에 한 줄씩 알려 줍니다.
+- 실행 시간은 Colab에서 약 75초입니다 (업로드 시간과 런타임 연결 시간 제외).
+- 실행하지 않고 결과를 보려면 [`docs/example_run.ipynb`](docs/example_run.ipynb)를 엽니다.
 
 <details>
 <summary><b>내 데이터에 쓰기</b> (폼 칸 설명)</summary>
 
 1. #2-1에서 `model`을 고릅니다 (`linear` / `bottlebrush`).
-2. 그 모델의 폼에 사슬 정보를 넣습니다.
+2. 그 모델의 폼에 사슬 정보를 넣습니다. 일부만 채우면 아직 0인 칸을 알려 주고 멈춥니다.
    - #2-1a 선형: 블록 길이 `N_A`, `N_B`, 반복단위 몰부피 `v_A`, `v_B`, 블록 분산도 `PDI_A`, `PDI_B`
-   - #2-1b bottlebrush: 백본 단위 수 `bb_Nbb_A`, `bb_Nbb_B`, 측쇄 segment 수 `bb_nsc_A`, `bb_nsc_B`, 측쇄 segment 길이 `bb_b_sc`, 백본 분산도 `bb_PDI_A`, `bb_PDI_B`
-3. #2-1에서 `use_examples`를 끄고, 데이터 위치(GitHub 등의 주소 `url_list`, Google Drive, 업로드)와 피팅 설정(`win_lo`, `win_hi`, χ(T)에 쓸 최저 온도 `T_min_chiT`, q 범위)을 정하고 다시 모두 실행합니다.
-4. 데이터는 배경을 뺀 것이어야 하고, 파일 이름에 온도가 있어야 합니다 (예: `T150C.csv`, `sampleA_T204C_A.csv`; 열: q, I, sigma).
+   - #2-1b bottlebrush: 백본 단위 수 `bb_Nbb_A`, `bb_Nbb_B`, 측쇄 segment 수 `bb_nsc_A`, `bb_nsc_B`, 측쇄 segment 길이 `bb_b_sc`, 백본 분산도 `bb_PDI_A`, `bb_PDI_B` (0이면 1.0)
+3. 데이터: 업로드(기본), GitHub 등의 주소(`url_list`, 쉼표로 구분), Google Drive(`use_drive`), 이 저장소의 예제(`use_examples`). `q_unit_user`(nm⁻¹ / Å⁻¹)는 업로드, 주소, Drive 파일에 함께 적용됩니다.
+4. 피팅 설정: `win_lo`, `win_hi`(q* 단위의 피팅 구간), χ(T)에 쓸 최저 온도 `T_min_chiT`, q 범위.
+5. 데이터는 배경을 뺀 것이어야 하고, 파일 이름에 온도가 있어야 합니다 (예: `T150C.csv`, `sampleA_T204C_A.csv`; 열: q, I, sigma).
 
 추가 설정:
 - **`PDI_mode`** (모델 칸 바로 아래): `block PDIs`(기본)는 입력한 블록 PDI를 그대로 씁니다. `first block + total`은 첫 블록 PDI와 전체 PDI로 둘째 블록 PDI를 계산합니다. 두 블록 길이가 서로 독립(순차 리빙 중합)일 때의 관계 PDI − 1 = (PDI_A − 1)·w_A² + (PDI_B − 1)·w_B²를 씁니다 (w: 블록의 무게 분율) [3, 2]. 선형은 #2-1a의 `PDI_total`, `M0_A`, `M0_B`(반복단위 g/mol, 기본값 styrene 104.15, MMA 100.12), bottlebrush는 #2-1b의 `bb_PDI_total`, `bb_M_mm_A`, `bb_M_mm_B`(macromonomer g/mol)를 씁니다.
-- **bottlebrush 백본 분산도**: `bb_PDI_A`, `bb_PDI_B`(기본 1.0)는 각 블록 백본 길이의 분산도입니다. 측쇄(macromonomer)는 단분산이라고 가정하므로, GPC로 잰 블록 PDI가 백본 길이의 분산도가 됩니다.
+- **bottlebrush 백본 분산도**: `bb_PDI_A`, `bb_PDI_B`는 각 블록 백본 길이의 분산도입니다. 측쇄(macromonomer)는 단분산이라고 가정하므로, GPC로 잰 블록 PDI가 백본 길이의 분산도가 됩니다.
 - **`bg_method`** (#3-2): 피팅 전 점검(피크 높이와 폭)에만 쓰입니다. 피팅은 배경을 빼지 않습니다. `none`(기본; 배경을 뺀 데이터), `high-q median`(q > 0.9 q_max 점들의 중앙값을 평평한 배경으로), `A/q^2 + B`(q > 0.6 q_max 꼬리를 피팅해 B를 배경으로). 1/I_max에서 구한 T_s는 이 선택에 따라 달라집니다.
-- 예제 파일은 고른 모델을 따라갑니다 (선형 9개, bottlebrush 5개). 정규화 피팅은 χ/χ_s를 정하고 χ_s는 입력한 사슬 구조로 계산하므로, 다른 구조로 만든 데이터를 피팅하면 χ가 어긋나기 때문입니다.
+- 모델과 데이터는 맞아야 합니다. 정규화 피팅은 χ/χ_s를 정하고 χ_s는 입력한 사슬 구조로 계산하므로, 다른 구조로 만든 데이터를 피팅하면 χ가 어긋납니다.
 
 </details>
 
@@ -42,39 +48,38 @@
 
 - 패키지: `requirements.txt` (numpy, scipy, matplotlib; Colab에 기본 설치되어 있음)
 - API 키: 필요 없음
-- 인터넷: 예제 파일을 GitHub에서 읽을 때 필요합니다. 연결이 안 되면 노트북이 만든 같은 데이터의 사본으로 계속 실행합니다.
+- 인터넷: 예제 파일을 GitHub에서 읽을 때만 필요합니다. 연결이 안 되면 노트북이 만든 같은 데이터의 사본으로 계속 실행합니다.
 
 ## 시험해 보기
 
-1번은 입력 없이 전체가 작동하는지 확인하고, 2–6번은 평가자가 직접 폼에 값을 넣어 실제 사용자처럼 써 보는 시험입니다. 파일 개수와 건너뛴 파일은 #2-4 셀 출력에, 판정과 χ(T)는 #3-2, #4-2, #5-1 출력에, 시험 결과는 맨 아래 셀에 나옵니다.
+평가자가 직접 모델을 고르고 값을 넣고 파일을 올려 보는 시험입니다. 판정과 χ(T)는 #3-2, #4-2, #5-1 출력에, 읽은 파일은 #2-4 출력에, 시험 결과는 맨 아래 셀에 나옵니다.
 
-| # | 무엇을 확인하나 | 입력 (`examples/`) | 하는 방법 | 기대 결과 |
+| # | 무엇을 확인하나 | 입력 | 하는 방법 | 기대 결과 |
 |---|---|---|---|---|
-| 1 | 설치부터 χ(T)까지 전체 흐름이 오류 없이 돌고, 문헌값(Woo 2017의 SM21)을 되찾는지 | 없음 (예제 9개 `T190C.csv` … `T210C.csv`를 자동으로 읽음) | 모두 실행 | 파일 9개, χ(T) = (4.183 ± 0.128) K/T + (0.03688 ± 0.00027), 경고 없음, `14 of 14` |
-| 2 | 모델 칸 하나만 바꾸면 bottlebrush 시료도 같은 흐름으로 분석되는지 | 없음 | `model` = `bottlebrush` | 파일 5개, χ(T) = (1.677 ± 0.093) K/T − (0.00110 ± 0.00021), 경고 없음, `12 of 14` (T4, T8 건너뜀) |
-| 3 | 실험자가 GPC로 아는 값(첫 블록 PDI, 전체 PDI)만으로 둘째 블록 PDI를 계산해 쓰는지 | 없음 | `PDI_mode` = `first block + total` | PDI_B = 1.19003 계산 (논문 값 1.19), χ(T)는 1번과 같음, `12 of 14` (T4, T8 건너뜀) |
-| 4 | 내 컴퓨터의 파일을 올려 분석하고, q 단위(Å⁻¹)를 nm⁻¹로 바꿔 읽는지 | `sampleA_T204C_A.csv` | `use_upload` 체크, `q_unit_user` = `A^-1`, 모두 실행 후 업로드 창에서 선택 | 예제 9개 + 업로드 1개, q가 nm⁻¹로 바뀜, 204 °C의 χ = 0.045658 ± 0.000012 (참값 0.045638), `14 of 14` |
-| 5 | 잘못된 파일(이름에 온도 없음)이 들어와도 멈추지 않고 이유를 알려 주는지 | `bad_no_temperature.csv` | `use_upload` 체크, 업로드 | 안내 문장과 함께 이 파일만 건너뛰고 끝까지 실행, `14 of 14` |
-| 6 | (선택) GitHub에 있는 파일을 주소만 넣어 읽는지 | `bb_T150C.csv` … `bb_T230C.csv` | `use_examples` 해제, `url_list`에 URL 5개 붙여 넣기, `model` = `bottlebrush` | 2번과 같은 χ(T), `12 of 14` |
+| 1 | 선형 블록공중합체를 직접 입력해 분석하고, 문헌값(Woo 2017의 SM21)을 되찾는지 | `SM21_linear_9files.zip` | `model` = `linear`; #2-1a에 Woo 2017 Table S1의 SM21 값 `N_A` = 100, `N_B` = 104, `v_A` = 100.0, `v_B` = 84.7, `PDI_A` = 1.05, `PDI_B` = 1.19; 모두 실행; zip 업로드 | `upload : 9 file(s)`, χ(T) = (4.183 ± 0.128) K/T + (0.03688 ± 0.00027), 경고 없음, `14 of 14` |
+| 2 | bottlebrush 시료도 같은 흐름으로 분석되는지 | `bottlebrush_5files.zip` | `model` = `bottlebrush`; #2-1b에 60, 60, 30, 30, `bb_b_sc` = 0.7, `bb_PDI_A` = `bb_PDI_B` = 1.0; 모두 실행; zip 업로드 | `upload : 5 file(s)`, χ(T) = (1.677 ± 0.093) K/T − (0.00110 ± 0.00021), 경고 없음, `12 of 14` (T4, T8 건너뜀) |
+| 3 | 실험자가 GPC로 아는 값(첫 블록 PDI, 전체 PDI)만으로 둘째 블록 PDI를 계산해 쓰는지 | `SM21_linear_9files.zip` | 1번에서 `PDI_mode` = `first block + total`, `PDI_B` 대신 `PDI_total` = 1.06 (Woo 2017 Table 1) | PDI_B = 1.19003 계산 (논문 값 1.19), χ(T)는 1번과 같음, `12 of 14` (T4, T8 건너뜀) |
+| 4 | Å⁻¹ 단위 파일을 nm⁻¹로 바꿔 읽는지 | `sampleA_T204C_A.csv` | `use_examples` 체크, `q_unit_user` = `A^-1`; 모두 실행; 이 파일 업로드 | 예제 9개 + 업로드 1개, q가 nm⁻¹로 바뀜, 204 °C의 χ = 0.045658 ± 0.000012 (참값 0.045638), `12 of 14` |
+| 5 | 잘못된 파일(이름에 온도 없음)이 들어와도 멈추지 않고 이유를 알려 주는지 | `bad_no_temperature.csv` | 모두 실행; 이 파일만 업로드 | 이유와 함께 건너뛰고, 읽은 파일이 없으므로 예제 파일로 끝까지 실행, `skipped: 1`, `14 of 14` |
+| 6 | 아무 입력 없이도 끝까지 도는지 (빠른 확인) | 없음 | 모두 실행; 업로드 창에서 아무것도 올리지 않음 | 예제 값과 예제 파일을 쓴다는 안내 줄, `examples : 9 file(s)`, 1번과 같은 χ(T), `14 of 14` |
 
-- 4, 5번에서 올릴 파일은 이 저장소의 `examples/`에서 파일을 열고 **Download raw file** 버튼으로 내려받습니다.
-- 2, 3, 6번의 "T4, T8 건너뜀"은 실패가 아닙니다. 두 시험은 기본 선형 사슬(PDI_B = 1.19)의 예제 데이터만 검사합니다.
+- 4, 5번 파일과 zip 파일은 이 저장소의 `examples/`에서 파일을 열고 **Download raw file**로 내려받습니다.
+- "T4, T8 건너뜀"은 실패가 아닙니다. 두 시험은 기본 SM21 사슬로 예제 9개를 정확히 분석했을 때만 실행됩니다.
 - §7 안에 나오는 WARNING 줄(요동 예제, T12)은 시험이 일부러 만드는 출력입니다. 실제 데이터의 판정은 #3-2와 #5-1에 있습니다.
-- 시험 뒤에는 #2-1을 기본값으로 되돌립니다 (`use_examples` 체크, `use_upload` 해제, `q_unit_user` = `nm^-1`, `model` = `linear`, `PDI_mode` = `block PDIs`, `url_list` 비움).
 
 <details>
-<summary><b>시험별 전체 출력</b></summary>
+<summary><b>시험별 주요 출력</b></summary>
 
-4, 5번의 숫자는 로컬에서 같은 파일을 URL로 읽어 얻었습니다. 그래서 출처 표시가 `url`이며, Colab에서 업로드하면 `upload`가 나옵니다 (숫자는 같습니다).
+업로드 창은 Colab에서만 열리므로, 아래 출력은 업로드를 흉내 낸 로컬 실행에서 얻었습니다. 숫자는 Colab과 같습니다.
 
-### 1. 기본 실행
+### 1. 선형, 직접 입력
 
 #2-4 출력:
 ```
-examples : 9 file(s)
+examples : 0 file(s)
 url    : 0 file(s)
 drive  : 0 file(s)
-upload : 0 file(s)
+upload : 9 file(s)
 total  : 9 file(s)
 ```
 ```
@@ -90,31 +95,20 @@ ALL SELF-TESTS PASSED
 ```
 입력값은 α = 4.36 K, β = 0.0365 [1]이며 둘 다 1.5σ 안에 들어옵니다.
 
-### 2. `model` = bottlebrush
+### 2. bottlebrush
 
-예제 파일이 bottlebrush 파일 5개(`bb_T150C.csv` … `bb_T230C.csv`; 60/60/30/30, b_sc = 0.7 nm, b_bb = 1.5 nm, χ = 1.8/T − 0.0014, 150–230 °C)로 바뀝니다. #2-4 출력:
-```
-examples : 5 file(s)
-url    : 0 file(s)
-drive  : 0 file(s)
-upload : 0 file(s)
-total  : 5 file(s)
-```
-```
-skipped: 0 file(s) (0 download failed, 0 could not be read)
-```
-#3-2, #4-1, #4-2, #5-1 출력:
+#2-4 출력: `upload : 5 file(s)`, `total  : 5 file(s)`. #3-2, #4-1, #4-2, #5-1 출력:
 ```
 PRE-FIT VERDICT: no warning (necessary condition only)
-examples bb_T150C.csv           T =  150.0 C  chi = 0.002868 +/- 0.000012  chi/chi_s = 0.8549  b_bb = 1.4998 +/- 0.0009 nm  rms = 0.0052  q* = 0.2620 nm^-1  n = 59
-examples bb_T170C.csv           T =  170.0 C  chi = 0.002682 +/- 0.000019  chi/chi_s = 0.7996  b_bb = 1.5005 +/- 0.0009 nm  rms = 0.0048  q* = 0.2560 nm^-1  n = 58
-examples bb_T190C.csv           T =  190.0 C  chi = 0.002550 +/- 0.000044  chi/chi_s = 0.7598  b_bb = 1.4982 +/- 0.0018 nm  rms = 0.0082  q* = 0.2600 nm^-1  n = 59
-examples bb_T210C.csv           T =  210.0 C  chi = 0.002382 +/- 0.000045  chi/chi_s = 0.7101  b_bb = 1.4997 +/- 0.0014 nm  rms = 0.0060  q* = 0.2560 nm^-1  n = 58
-examples bb_T230C.csv           T =  230.0 C  chi = 0.002226 +/- 0.000045  chi/chi_s = 0.6636  b_bb = 1.5007 +/- 0.0014 nm  rms = 0.0046  q* = 0.2600 nm^-1  n = 59
+upload bb_T150C.csv           T =  150.0 C  chi = 0.002868 +/- 0.000012  chi/chi_s = 0.8549  b_bb = 1.4998 +/- 0.0009 nm  rms = 0.0052  q* = 0.2620 nm^-1  n = 59
+upload bb_T170C.csv           T =  170.0 C  chi = 0.002682 +/- 0.000019  chi/chi_s = 0.7996  b_bb = 1.5005 +/- 0.0009 nm  rms = 0.0048  q* = 0.2560 nm^-1  n = 58
+upload bb_T190C.csv           T =  190.0 C  chi = 0.002550 +/- 0.000044  chi/chi_s = 0.7598  b_bb = 1.4982 +/- 0.0018 nm  rms = 0.0082  q* = 0.2600 nm^-1  n = 59
+upload bb_T210C.csv           T =  210.0 C  chi = 0.002382 +/- 0.000045  chi/chi_s = 0.7101  b_bb = 1.4997 +/- 0.0014 nm  rms = 0.0060  q* = 0.2560 nm^-1  n = 58
+upload bb_T230C.csv           T =  230.0 C  chi = 0.002226 +/- 0.000045  chi/chi_s = 0.6636  b_bb = 1.5007 +/- 0.0014 nm  rms = 0.0046  q* = 0.2600 nm^-1  n = 59
 alpha = 1.677 +/- 0.093 K,  beta = -0.00110 +/- 0.00021
 FINAL VERDICT: no contradiction with mean-field RPA (necessary condition only)
 ```
-입력값은 α = 1.8 K, β = −0.0014이며 둘 다 1.5σ 안에 들어옵니다 (§6의 #6-6 결과 α = 1.6772 ± 0.0935 K와 같음). 맨 아래 출력:
+입력값은 α = 1.8 K, β = −0.0014이며 둘 다 1.5σ 안에 들어옵니다. 맨 아래 출력:
 ```
 12 of 14 self-tests passed (2 skipped for these form values)
   skipped: T4, T8
@@ -122,95 +116,70 @@ FINAL VERDICT: no contradiction with mean-field RPA (necessary condition only)
 
 ### 3. `PDI_mode` = first block + total
 
-#2-1a의 다른 칸은 기본값(`PDI_A` = 1.05, `PDI_total` = 1.06, `M0_A` = 104.15, `M0_B` = 100.12)입니다. SM21의 둘째 블록 PDI를 첫 블록 PDI와 전체 PDI(Woo 2017 Table 1의 1.06)로 계산합니다. #2-1c 출력:
-```
-PDI_mode = first block + total: w_A = 0.50006 (weight fraction), PDI_A = 1.05, PDI_total = 1.06 -> PDI_B = 1.19003  (PDI_B = 1.19 of the form is ignored)
-```
-```
-model = linear: N_A = 100, N_B = 104, v_A = 100.0, v_B = 84.7, PDI_A = 1.05, PDI_B = 1.19003  (the bb_* fields are ignored)
-```
-Woo 2017 Table S1의 블록 값 1.19가 다시 나옵니다. #4-2 출력은 기본 실행과 같은 `alpha = 4.183 +/- 0.128 K,  beta = 0.03688 +/- 0.00027`입니다 (파일별 χ는 최대 1×10⁻⁶ 다름). 맨 아래 출력:
-```
-12 of 14 self-tests passed (2 skipped for these form values)
-  skipped: T4, T8
-```
-계산된 PDI_B = 1.19003이 1.19와 정확히 같지 않아 T4, T8을 건너뜁니다.
-
-### 4. `sampleA_T204C_A.csv` 업로드 (q 단위 Å⁻¹)
-
 #2-1c 출력:
 ```
-examples = True, drive = False, upload = True, q unit of user files = A^-1, fit range 0.0-100.0 nm^-1, window 0.8-1.25 q*, chi(T) uses T >= 0.0 C
+PDI_mode = first block + total: w_A = 0.50006 (weight fraction), PDI_A = 1.05, PDI_total = 1.06 -> PDI_B = 1.19003  (PDI_B = 0.0 of the form is ignored)
 ```
+Woo 2017 Table S1의 블록 값 1.19가 다시 나옵니다. #4-2 출력은 1번과 같은 `alpha = 4.183 +/- 0.128 K,  beta = 0.03688 +/- 0.00027`이고, 계산된 PDI_B = 1.19003이 1.19와 정확히 같지 않아 T4, T8을 건너뜁니다 (`12 of 14`).
+
+### 4. `sampleA_T204C_A.csv` (q 단위 Å⁻¹)
+
 #2-4 출력 (q가 nm⁻¹로 바뀌어 0.050–1.500이 되어야 합니다):
 ```
+examples : 9 file(s)
+url    : 0 file(s)
+upload : 1 file(s)
 total  : 10 file(s)
 ```
 ```
-    204.0 C  url    sampleA_T204C_A.csv       726 points, q = 0.050-1.500 nm^-1, sigma given: True
+    204.0 C  upload sampleA_T204C_A.csv       726 points, q = 0.050-1.500 nm^-1, sigma given: True
 ```
 #4-1 출력의 204 °C 줄 (참값 χ = 4.36/477.15 + 0.0365 = 0.045638, R = 4.9315 nm):
 ```
-url    sampleA_T204C_A.csv    T =  204.0 C  chi = 0.045658 +/- 0.000012  chi/chi_s = 0.9725  R = 4.9308 +/- 0.0006 nm  rms = 0.0033  q* = 0.3500 nm^-1  n = 79
+upload sampleA_T204C_A.csv    T =  204.0 C  chi = 0.045658 +/- 0.000012  chi/chi_s = 0.9725  R = 4.9308 +/- 0.0006 nm  rms = 0.0033  q* = 0.3500 nm^-1  n = 79
 ```
-#4-2 출력은 `alpha = 4.157 +/- 0.122 K,  beta = 0.03694 +/- 0.00026`, 맨 아래는 `14 of 14 self-tests passed`입니다.
+#4-2 출력은 `alpha = 4.157 +/- 0.122 K,  beta = 0.03694 +/- 0.00026`입니다. 파일이 10개라 T4, T8은 건너뜁니다 (`12 of 14`).
 
-q 단위를 잘못 두면 χ만으로는 알 수 없습니다. 피팅이 R을 10배로 바꾸어 같은 χ를 내기 때문입니다. `q_unit_user`를 `nm^-1`로 둔 채 이 파일을 넣으면 #4-1에서 χ = 0.045658로 같지만 `q = 0.005-0.150 nm^-1`, `R = 49.3076 nm`, `q* = 0.0350 nm^-1`가 되고, #2-4에 다음 경고가 나옵니다:
+q 단위를 잘못 두면 χ만으로는 알 수 없습니다. 피팅이 R을 10배로 바꾸어 같은 χ를 내기 때문입니다. `q_unit_user`를 `nm^-1`로 둔 채 이 파일을 넣으면 χ = 0.045658로 같지만 `q = 0.005-0.150 nm^-1`, `R = 49.3076 nm`, `q* = 0.0350 nm^-1`가 되고, #2-4에 다음 경고가 나옵니다:
 ```
 WARNING: possible q-unit mismatch for sampleA_T204C_A.csv (peak at 0.035 nm^-1, median 0.35 nm^-1) - check q_unit_user
 ```
 
-### 5. `bad_no_temperature.csv` 업로드
+### 5. `bad_no_temperature.csv`
 
 #2-4 출력:
 ```
-  skipped file (url) bad_no_temperature.csv -> ValueError: bad_no_temperature.csv: temperature not found in file name (use e.g. T150C.csv)
-```
-```
-total  : 9 file(s)
+  skipped file (upload) bad_no_temperature.csv -> ValueError: bad_no_temperature.csv: temperature not found in file name (use e.g. T150C.csv)
+no data file was loaded -> reading the example files of this repository from GitHub instead
 ```
 ```
 skipped: 1 file(s) (0 download failed, 1 could not be read)
 ```
-맨 아래는 `14 of 14 self-tests passed`입니다. 읽을 수 있는 파일이 하나도 없을 때만 #2-4에서 안내 문장과 함께 멈춥니다. 파일 이름에 온도가 둘 이상 있으면 (예: `S1_T150C_T170C.csv`) `more than one temperature in file name` 문장과 함께 건너뜁니다.
+파일 이름에 온도가 둘 이상 있으면 (예: `S1_T150C_T170C.csv`) `more than one temperature in file name` 문장과 함께 건너뜁니다.
 
-### 6. (선택) bottlebrush 파일을 URL로 읽기
+### 6. 입력 없이 모두 실행
 
-`use_examples`를 끄고 `url_list`에 넣을 5개 URL (쉼표로 이어 붙임):
+```
+model not chosen -> linear (choose linear or bottlebrush in #2-1)
+linear chain not entered (all 0) -> example chain SM21 of Woo 2017: N_A = 100, N_B = 104, v_A = 100.0, v_B = 84.7, PDI_A = 1.05, PDI_B = 1.19 (PDI_total = 1.06)
+no data file was loaded -> reading the example files of this repository from GitHub instead
+examples : 9 file(s)
+```
+이후 출력은 1번과 같습니다 (`14 of 14`).
+
+### (선택) 주소로 읽기
+
+`use_upload`를 끄고 `url_list`에 GitHub 파일 주소를 쉼표로 이어 넣으면 업로드 없이 같은 분석을 합니다. 예: `model` = `bottlebrush`와 아래 5개 주소 → 2번과 같은 χ(T).
 ```
 https://raw.githubusercontent.com/Sungjun-star/RPA-fitting-SAXS/main/examples/bb_T150C.csv, https://raw.githubusercontent.com/Sungjun-star/RPA-fitting-SAXS/main/examples/bb_T170C.csv, https://raw.githubusercontent.com/Sungjun-star/RPA-fitting-SAXS/main/examples/bb_T190C.csv, https://raw.githubusercontent.com/Sungjun-star/RPA-fitting-SAXS/main/examples/bb_T210C.csv, https://raw.githubusercontent.com/Sungjun-star/RPA-fitting-SAXS/main/examples/bb_T230C.csv
-```
-#2-4 출력:
-```
-examples : 0 file(s)
-url    : 5 file(s)
-drive  : 0 file(s)
-upload : 0 file(s)
-total  : 5 file(s)
-```
-#3-2, #4-1, #4-2, #5-1 출력:
-```
-PRE-FIT VERDICT: no warning (necessary condition only)
-url    bb_T150C.csv           T =  150.0 C  chi = 0.002868 +/- 0.000012  chi/chi_s = 0.8549  b_bb = 1.4998 +/- 0.0009 nm  rms = 0.0052  q* = 0.2620 nm^-1  n = 59
-url    bb_T170C.csv           T =  170.0 C  chi = 0.002682 +/- 0.000019  chi/chi_s = 0.7996  b_bb = 1.5005 +/- 0.0009 nm  rms = 0.0048  q* = 0.2560 nm^-1  n = 58
-url    bb_T190C.csv           T =  190.0 C  chi = 0.002550 +/- 0.000044  chi/chi_s = 0.7598  b_bb = 1.4982 +/- 0.0018 nm  rms = 0.0082  q* = 0.2600 nm^-1  n = 59
-url    bb_T210C.csv           T =  210.0 C  chi = 0.002382 +/- 0.000045  chi/chi_s = 0.7101  b_bb = 1.4997 +/- 0.0014 nm  rms = 0.0060  q* = 0.2560 nm^-1  n = 58
-url    bb_T230C.csv           T =  230.0 C  chi = 0.002226 +/- 0.000045  chi/chi_s = 0.6636  b_bb = 1.5007 +/- 0.0014 nm  rms = 0.0046  q* = 0.2600 nm^-1  n = 59
-alpha = 1.677 +/- 0.093 K,  beta = -0.00110 +/- 0.00021
-FINAL VERDICT: no contradiction with mean-field RPA (necessary condition only)
-```
-맨 아래 출력:
-```
-12 of 14 self-tests passed (2 skipped for these form values)
-  skipped: T4, T8
 ```
 
 </details>
 
 ## 수업 키워드
 
-- **Dispersion**: 장비와 장소마다 흩어진 측정 파일을 한 흐름으로 모읍니다. 데이터 위치(GitHub 주소, Google Drive, 직접 업로드), 파일 형식(쉼표로 구분한 `.csv`, 공백으로 구분한 `.dat`), q 단위(nm⁻¹, Å⁻¹)가 달라도 같은 형식으로 맞춰 한 번에 피팅하고, 온도는 파일 이름에서 읽습니다.
-- **Democratization**: 전문가가 하던 RPA 피팅을 입력 폼만으로 할 수 있습니다. 피팅 전에 평균장 RPA를 써도 되는 데이터인지 판정해 주고, q 단위 실수나 잘못된 파일은 읽기 쉬운 문장으로 알려 줍니다.
+- **Dispersion**: 장비와 장소마다 흩어진 측정 파일을 한 흐름으로 모읍니다. 데이터 위치(직접 업로드, zip, GitHub 주소, Google Drive), 파일 형식(쉼표로 구분한 `.csv`, 공백으로 구분한 `.dat`), q 단위(nm⁻¹, Å⁻¹)가 달라도 같은 형식으로 맞춰 한 번에 피팅하고, 온도는 파일 이름에서 읽습니다.
+- **Democratization**: 전문가가 하던 RPA 피팅을 모델 선택, 사슬 정보 입력, 파일 업로드만으로 할 수 있습니다. 피팅 전에 평균장 RPA를 써도 되는 데이터인지 판정해 주고, q 단위 실수나 잘못된 파일은 읽기 쉬운 문장으로 알려 줍니다.
 - **Automation**: 모든 파일을 자동으로 피팅해 χ(T)까지 구하고, 실행할 때마다 자체 시험 14개가 코드를 검증합니다.
 
 ## 결과 (합성 데이터)
@@ -249,7 +218,7 @@ FINAL VERDICT: no contradiction with mean-field RPA (necessary condition only)
 | § | 내용 |
 |---|---|
 | 1 | 모델: 선형 diblock RPA (블록 분산도 포함) [1], 정규화 피팅 함수 [2], bottlebrush(Gaussian comb) RPA (백본 분산도 포함), 모델 검증 (T1, T2; Leibler 식 [5]과 비교) |
-| 2 | 데이터: 입력 폼(#2-1 공통, #2-1a 선형, #2-1b bottlebrush, #2-1c 입력 점검), 예제와 같은 합성 데이터 생성(시험과 오프라인 사본용), GitHub 예제·URL·Google Drive·업로드에서 파일 수집 |
+| 2 | 데이터: 입력 폼(#2-1 공통, #2-1a 선형, #2-1b bottlebrush, #2-1c 입력 점검과 빈칸의 예제 값), 예제와 같은 합성 데이터 생성(시험과 오프라인 사본용), 업로드(zip 포함)·주소·Google Drive·GitHub 예제에서 파일 수집 |
 | 3 | 피팅 전 점검: 1/I_max, FWHM², d = 2π/q*를 1/T에 대해 보고 평균장 예측과 비교 (모델 없이) |
 | 4 | 파일별 정규화 피팅 (0.80–1.25 q*) → χ(T) |
 | 5 | 피팅 후 점검: χ가 spinodal 한계에 닿는지, T_s가 서로 맞는지 → 최종 판정 |
