@@ -15,6 +15,7 @@ The code in sections 2-4 is exact: use it as written. Do not edit README.md, ref
 Show a short plan first and wait for my OK.
 After my OK: implement, then run in run/ (outside Colab the upload is skipped and the fallback runs):
   (a) the default form, (b) model = bottlebrush, (c) model = linear with the chain entered
+      (100, 104, 100.0, 84.7, 1.05, 1.19), (d) only N_A = 100 entered (must stop with the AssertionError text).
 Then python reference/compare.py outputs/key_results.json and
      python reference/compare.py outputs/key_results_bb.json reference/golden_bb.json (from run (a)).
 Report for each run the fallback lines, the #2-4 counts, the alpha line and the summary line; for (d) the error.
