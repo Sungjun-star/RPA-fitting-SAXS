@@ -115,3 +115,24 @@
 - **Result:** default 14 of 14, `compare.py` 157 and 86 values agree, key_results files byte-identical; bottlebrush and
   PDI_mode runs 12 of 14 (T4, T8 skipped) as in 6g. README: only the cell references for chain inputs and for the
   `#2-1c` outputs.
+
+## v4 (phase 7a, `docs/SPEC_v4.md`)
+
+- **Bug:** `u_br` in the power form `(x(λ − 1) + 1)^(−1/(λ − 1))` and the differences `x − 1 + u`, `1 − u` lose digits
+  for small x and λ close to 1. `lit_setup` starts its search at qR = 1e-2, where `gamma_lin` became large and negative
+  for a PDI just above 1, so the spinodal was meaningless.
+- **Old values measured in the notebook before the fix** (step 0; the "old" column of SPEC_v4 §1 came from claude.ai's
+  independent implementation):
+  - `lit_setup(100, 100, 1, 1, 1.0, 1.0001)`: (χN̄)_s = −69 252 (SPEC table −688 556; both wrong, correct 10.4945).
+  - `comb_spinodal_disp((60, 60, 30, 30), 1.5, 0.7, (1.0, 1.0001))`: χ_s = 0.0033542767, already correct.
+  - `comb_spinodal_disp((10, 10, 5, 5), 0.7, 0.7, (1.01, 1.01))`: χ_s = 0.14105063, already correct.
+  The notebook's bottlebrush function was already protected by `_one_minus_u` (log1p/expm1, phase 6g). The real bug
+  was in the linear `gamma_lin`.
+- **Fix:** `om_u(λ, x)` = 1 − u with log1p/expm1 in `#1-2`; `u_br = 1 − om_u`; `gamma_lin` uses x − om_u and om_u
+  directly. `comb_F_disp` uses `om_u` (replaces `_one_minus_u`, removed).
+- **Deviation from SPEC_v4 §2 (author's decision):** `s1` in `comb_F_disp` stays the power sum Σ E_s^a, not
+  `-expm1(-m·y)/omEs`: a sum of positive terms has no cancellation.
+- T14 part (f) (f1, f2, f3) and `dispersity.near_one` in `key_results.json`. Section 1.1 has one sentence on log1p/expm1.
+- **Result:** default 14 of 14; `compare.py` 160 of 160 and 86 of 86 values agree; bottlebrush 12 of 14. The other
+  saved values changed only by round-off: fitted values ≤ 5e-7 relative; error bars and p-values ≤ 4e-6 relative;
+  round-off diagnostics (T1b Woo vs Leibler, T13 start-value difference) stay far below their limits.
