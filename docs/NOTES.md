@@ -136,3 +136,23 @@
 - **Result:** default 14 of 14; `compare.py` 160 of 160 and 86 of 86 values agree; bottlebrush 12 of 14. The other
   saved values changed only by round-off: fitted values ≤ 5e-7 relative; error bars and p-values ≤ 4e-6 relative;
   round-off diagnostics (T1b Woo vs Leibler, T13 start-value difference) stay far below their limits.
+
+## v5 (phase 8a, `docs/SPEC_v5.md`)
+
+- **Goal:** one data path. The default run reads the example files of this repository from GitHub, like a user's files.
+  The profiles generated in `#2-2` stay for the tests (sections 6, 7, `#7-13`) and as an offline fallback.
+- **Changes:** `#2-1` `use_demo` → `use_examples` (new Data sources line, `url_list` empty by default); `#2-1c` prints
+  `examples = ...`; `#2-2` ends with a note that the same profiles are the example files; `#2-4` downloads the nine
+  linear (or five bottlebrush) example files into `sources/examples/` and uses the local copy of `#2-2` if a download
+  fails (source label `examples`; `DEFAULT_LINEAR_URLS` removed); `#4-2` marker for `examples`; T4/T8 condition and
+  SKIPPED texts use `use_examples`. Markdown: cell 0 (how to run, table row 2), section 2 sources 1–2 and "Why the demo
+  follows the model", the sentence under the section 7 table.
+- **Result:** default `examples : 9 file(s)`, `skipped: 0`, no fallback line (the files were already pushed),
+  `alpha = 4.183 +/- 0.128 K,  beta = 0.03688 +/- 0.00027`, 14 of 14; bottlebrush `examples : 5 file(s)`,
+  `alpha = 1.677 +/- 0.093 K,  beta = -0.00110 +/- 0.00021`, 12 of 14 (T4, T8 skipped). `compare.py` 160 of 160 and
+  86 of 86 values agree; `outputs/key_results*.json` byte-identical to v4.
+- **Example files vs local copies (not byte-identical):** with NumPy 2.5.5 here, `#2-2` writes files that differ from
+  `examples/T*.csv` (claude.ai, NumPy 2.5.3) and from `examples/bb_T*.csv` in the last digits only: q identical; I and σ
+  max relative difference 6.5e-14 (linear) and 4.3e-15 (bottlebrush). No file was changed. The fallback therefore uses
+  data equal to the examples to round-off, not byte copies; key results are computed from `synthetic_data/` and are
+  unaffected.
