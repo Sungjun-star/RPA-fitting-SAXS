@@ -57,8 +57,21 @@
 
 | # | 무엇을 확인하나 | 입력 | 하는 방법 | 기대 결과 |
 |---|---|---|---|---|
-| 1 | 선형 블록공중합체를 직접 입력해 분석하고, 문헌값(Woo 2017의 SM21)을 되찾는지 | `SM21_linear_9files.zip` | `model` = `linear`; #2-1a에 Woo 2017 Table S1의 SM21 값 `N_A` = 100, `N_B` = 104, `v_A` = 100.0, `v_B` = 84.7, `PDI_A` = 1.05, `PDI_B` = 1.19; 모두 실행; zip 업로드 | `upload : 9 file(s)`, χ(T) = (4.183 ± 0.128) K/T + (0.03688 ± 0.00027), 경고 없음, `14 of 14` |
-| 2 | bottlebrush 시료도 같은 흐름으로 분석되는지 | `bottlebrush_5files.zip` | `model` = `bottlebrush`; #2-1b에 60, 60, 30, 30, `bb_b_sc` = 0.7, `bb_PDI_A` = `bb_PDI_B` = 1.0; 모두 실행; zip 업로드 | `upload : 5 file(s)`, χ(T) = (1.677 ± 0.093) K/T − (0.00110 ± 0.00021), 경고 없음, `12 of 14` (T4, T8 건너뜀) |
+| 1 | 선형 블록공중합체를 직접 입력해 분석하고, 문헌값(Woo 2017의 SM21)을 되찾는지 | `SM21_linear_9files.zip` | `model` = `linear`; #2-1a에 Woo 2017 Table S1의 SM21 값 `N_A` = 100, `N_B` = 104, `v_A` = 100.0, `v_B` = 84.7, `PDI_A` = 1.05, `PDI_B` = 1.19; 모두 실행; zip 업로드 | 경고 없이 χ(T) = (4.183 ± 0.128) K/T + (0.03688 ± 0.00027), 입력 4.36 / 0.0365, `14 of 14` (셀별 출력은 아래 표) |
+| 2 | bottlebrush 시료도 같은 흐름으로 분석되는지 | `bottlebrush_5files.zip` | `model` = `bottlebrush`; #2-1b에 60, 60, 30, 30, `bb_b_sc` = 0.7, `bb_PDI_A` = `bb_PDI_B` = 1.0; 모두 실행; zip 업로드 | 경고 없이 χ(T) = (1.677 ± 0.093) K/T − (0.00110 ± 0.00021), 입력 1.8 / −0.0014, `12 of 14` (T4, T8 건너뜀) (셀별 출력은 아래 표) |
+
+**어디서 무엇을 보나** (1번, 2번)
+
+| 셀 | 1번 linear | 2번 bottlebrush |
+|---|---|---|
+| #2-1c 입력 점검·사슬 계산 | `Nbar = 204.371, f_A = 0.5317, (chi Nbar)_s = 9.5946, chi_s = 0.046947` | 사슬 구조 줄 `n = 3720 segments, fA = 0.500` (bottlebrush의 χ_s는 #4-1 줄의 `chi/chi_s`로 나옴) |
+| #2-4 읽은 파일 | `upload : 9 file(s)`, `skipped: 0 file(s)` | `upload : 5 file(s)` |
+| #3-2 피팅 전 점검 | 그림 1장(패널 3개: 1/I_max, FWHM², 주기 d = 2π/q*를 1000/T에 대해)과 `PRE-FIT VERDICT: no warning` | 같음 |
+| #4-1 파일별 피팅 | 파일 9줄(온도별 χ, R, rms)과 피팅 그림 2장(정규화, 측정값 그대로) | 파일 5줄, `b_bb`가 모두 약 1.50 nm(입력 1.5) |
+| #4-2 χ(T) | `alpha = 4.183 +/- 0.128 K` 줄과 χ vs 1/T 그림 | `alpha = 1.677 +/- 0.093 K` 줄과 χ vs 1/T 그림 |
+| #5-1 피팅 후 점검 | `FINAL VERDICT: no contradiction with mean-field RPA` | 같음 |
+| 6절 두 모델 비교 | 폼과 관계없이 매번 같은 결과(아래 bullet과 "시험별 주요 출력"의 6절 항목) | 같음 |
+| #7-14 맨 아래 요약 | `14 of 14 self-tests passed` | `12 of 14 self-tests passed (2 skipped for these form values)` |
 
 - zip 파일은 이 저장소의 `examples/`에서 파일을 열고 **Download raw file**로 내려받습니다.
 - 2번의 "T4, T8 건너뜀"은 실패가 아닙니다. 두 시험은 기본 SM21 사슬로 선형 예제 9개를 분석했을 때만 실행됩니다.
