@@ -24,7 +24,7 @@
    - bottlebrush: `12 of 14 self-tests passed (2 skipped for these form values)`. 건너뛴 T4, T8은 선형 예제 데이터를 검사하는 시험이라 bottlebrush에서는 실행되지 않습니다 (실패가 아님).
 
 - **직접 입력해 보는 것을 권장합니다.** 입력을 건너뛰어도 끝까지 실행은 됩니다: `model`을 `choose`로 두거나 사슬 칸을 0으로 두면 예제 값(Woo 2017의 SM21)을 쓰고, 업로드 창에서 아무것도 올리지 않으면 예제 파일을 GitHub에서 읽으며, 그때마다 출력에 한 줄씩 알려 줍니다. 하지만 모델을 고르고 값을 넣고 파일을 올리는 과정이 이 노트북을 실제로 쓰는 방법이므로, 아래 "시험해 보기" 1, 2번처럼 직접 해 보기를 권합니다.
-- 실행 시간은 Colab에서 약 75초입니다 (업로드 시간과 런타임 연결 시간 제외).
+- 실행 시간은 Colab에서 약 70초입니다 (런타임 연결 시간 제외, 업로드 창에서 파일을 고르는 시간 포함).
 - 실행하지 않고 결과를 보려면 [`docs/example_run.ipynb`](docs/example_run.ipynb)를 엽니다.
 
 <details>
@@ -283,7 +283,7 @@ https://raw.githubusercontent.com/Sungjun-star/RPA-fitting-SAXS/main/examples/bb
 
 - 명세서(`docs/SPEC*.md`)와 정답지(`reference/golden.json`, `reference/golden_bb.json`)는 claude.ai에서, 노트북은 Claude Code가 명세서만 보고 작성했습니다. 단계별 결정은 `docs/NOTES.md`에 있습니다.
 - `reference/compare.py`가 노트북 결과(`outputs/key_results*.json`)를 정답지와 비교합니다: 값 160개 + 86개가 모두 `ALL VALUES AGREE WITH THE REFERENCE`입니다.
-- 마지막 확인은 Google Colab에서 했습니다: v4 노트북의 기본 실행이 `14 of 14 self-tests passed`, `total run time: 74.8 s`였습니다. `sampleA_T204C_A.csv` 업로드(q 단위 Å⁻¹) 시험은 v2 노트북으로 했습니다.
+- 마지막 확인은 Google Colab에서 했습니다: v6 노트북의 시험해 보기 1번(zip 업로드)이 `14 of 14 self-tests passed`, `total run time: 69.3 s`였습니다. 업로드 창에서 취소하면 예제 파일 9개를 GitHub에서 읽어 대신 실행되는 것도 확인했습니다. `sampleA_T204C_A.csv` 업로드(q 단위 Å⁻¹) 시험은 v2 노트북으로 했습니다.
 
 ## AI 사용
 
