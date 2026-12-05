@@ -63,6 +63,7 @@
 - zip 파일은 이 저장소의 `examples/`에서 파일을 열고 **Download raw file**로 내려받습니다.
 - 2번의 "T4, T8 건너뜀"은 실패가 아닙니다. 두 시험은 기본 SM21 사슬로 선형 예제 9개를 분석했을 때만 실행됩니다.
 - §7 안에 나오는 WARNING 줄(요동 예제, T12)은 시험이 일부러 만드는 출력입니다. 실제 데이터의 판정은 #3-2와 #5-1에 있습니다.
+- 6절(bottlebrush 모델 검증과 선형 모델 비교)은 폼 입력과 관계없이 매번 실행되므로 1번, 2번 어느 쪽에서도 볼 수 있습니다: #6-2(같은 데이터를 두 모델로 피팅, χ −13.1 %), #6-6(α: bottlebrush 1.6772, 선형 1.2095, 입력 1.8), #6-7(b_sc ±20 % → α −10.58 % / +13.95 %), #6-9(백본 분산도를 무시하면 b_bb = 1.6974 nm, 참값 1.5). 출력은 아래 "시험별 주요 출력"의 "6절" 항목에 있습니다.
 
 <details>
 <summary><b>추가 시험 (선택): PDI 계산, 단위 변환, 잘못된 파일, 입력 없이 실행</b></summary>
@@ -123,6 +124,36 @@ FINAL VERDICT: no contradiction with mean-field RPA (necessary condition only)
 12 of 14 self-tests passed (2 skipped for these form values)
   skipped: T4, T8
 ```
+
+### 6절. 두 모델 비교 (매 실행)
+
+#6-2 출력:
+```
+comb fit  : chi = 0.002723 +/- 0.000027 (true 0.002684),  b_bb = 1.5003 +/- 0.0013 nm (true 1.5),  rms = 0.0074
+            chi / chi_s(fit) = 0.8117,  b_bb / b_sc = 2.143
+linear fit: chi = 0.002366 +/- 0.000019 (true 0.002684),  R = 7.583 nm,  rms = 0.0073
+chi(linear) / chi(comb) - 1 = -13.1 %  (both fits have almost the same rms: the fit quality cannot choose the architecture)
+```
+#6-6 출력 (α 비교 부분):
+```
+input             : alpha = 1.8000 K,            beta = -0.001400
+bottlebrush model : alpha = 1.6772 +/- 0.0935 K,  beta = -0.001097 +/- 0.000215
+linear model      : alpha = 1.2095 +/- 0.0674 K,  beta = -0.000387 +/- 0.000155
+```
+#6-7 출력 (표):
+```
+ factor   b_sc    alpha (K)            alpha change   beta
+  0.8    0.560   1.4998 +/- 0.0825    -10.58 %      -0.000840 +/- 0.000190
+  1.0    0.700   1.6772 +/- 0.0935     +0.00 %      -0.001097 +/- 0.000215
+  1.2    0.840   1.9112 +/- 0.1090    +13.95 %      -0.001415 +/- 0.000250
+```
+#6-9 출력:
+```
+truth            : chi_s = 0.0030214,  chi = 0.002417,  b_bb = 1.5,  backbone PDI (1.0, 1.2)
+with dispersity  : chi = 0.002434 +/- 0.000018 (0.9 sigma from the truth),  b_bb = 1.4998 +/- 0.0011 nm (0 sigma),  rms = 0.0042
+ignoring it (1)  : chi = 0.002451 +/- 0.000023 (1.4 sigma from the truth),  b_bb = 1.6974 +/- 0.0012 nm (166 sigma),  rms = 0.0041
+```
+이 비교는 bottlebrush 모델로 만든 합성 데이터에서 얻은 것이므로, bottlebrush 모델이 실제 시료를 정확히 설명한다는 증거는 아닙니다.
 
 ### 3. `PDI_mode` = first block + total
 
