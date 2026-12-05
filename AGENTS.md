@@ -1,8 +1,8 @@
 # AGENTS.md — rules for any coding agent working in this repository
 
 Project: course term project "RPA-fitting-SAXS" (Google Colab notebook). Author: 2026020483 이성준.
-The specification is `docs/SPEC_v2.md` (literature mode; it overrides `docs/SPEC.md`, `docs/SPEC_bb.md` and
-`docs/NOTES.md` where they disagree). The work plan is `docs/PLAN_v2.md`. Follow them.
+The specification is `docs/SPEC_v6.md`. It extends v5 → v4 → v3 → v2 → `docs/SPEC.md`, `docs/SPEC_bb.md` and
+`docs/NOTES.md`; where they disagree, the newer document wins. The latest work plan is `docs/PLAN_v6.md`. Follow them.
 
 ## Data
 - Use **synthetic data only**. Never add, copy or read experimental data. Never read files outside this repository folder.
@@ -20,8 +20,8 @@ The specification is `docs/SPEC_v2.md` (literature mode; it overrides `docs/SPEC
 - Use the virtual environment `.venv` (created in phase 0). Ask before installing anything else.
 - Execute the notebook only inside the scratch folder `run/` (ignored by git), e.g. copy the notebook there and run
   `jupyter nbconvert --to notebook --execute`. Copy back only what the plan asks for (figures, `outputs/key_results.json`).
-- The notebook must run top to bottom in Google Colab with no input and no errors; default form values must never open an
-  upload or Google Drive window.
+- The notebook must run top to bottom in Google Colab with no errors. In Colab the upload window opens by default
+  (SPEC v6); if nothing is uploaded, the example files are used. Outside Colab the upload is skipped.
 
 ## Git
 - Work on `main` (course rule: no pull requests in your own repository).
