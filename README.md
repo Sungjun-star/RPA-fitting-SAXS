@@ -325,6 +325,20 @@ https://raw.githubusercontent.com/Sungjun-star/RPA-fitting-SAXS/main/examples/bb
 
 ## 개발 방식과 검증
 
+<details>
+<summary><b>자체 시험 14개</b> (실행할 때마다 #7-14에 요약)</summary>
+
+| 물음 | 시험 (셀) | 확인하는 것 |
+|---|---|---|
+| 1. 식이 맞는가 | T1, T2 (#1-4), T14 (#7-12) | 교과서 spinodal 10.495와 PDI 1에서 Woo 식 = Leibler 식, comb 모델의 측쇄 길이 → 0 극한이 선형 모델과 같음, 전체 PDI로 둘째 블록 PDI 계산과 백본 분산도 |
+| 2. 정답을 되찾는가 | T3 (#7-1), T4 (#7-2), T6 (#7-4), T10 (#6-8) | χ를 미리 정해 만든 합성 데이터에서 χ, α, β, b_bb를 오차 범위 안에서 되찾음. 모델을 잘못 고르면 틀림 |
+| 3. 점검이 제대로 경고하는가 | T8 (#7-6), T9 (#7-8), T12 (#7-10) | 평균장 데이터에는 경고 없음, 요동 예제에는 경고, Å⁻¹ 파일을 nm⁻¹로 맞게 바꾸고 다른 파일과 q 단위가 다른 파일에는 경고 |
+| 4. 실제로 쓸 때 버티는가 | T5 (#7-3), T7 (#7-5), T11 (#7-9), T13 (#7-11) | 잘못된 파일은 이유를 담은 오류로 거부되고 없는 주소는 None을 돌려줌, b_sc를 ×0.8·×1.0·×1.2로 바꾼 계산이 유한하고 ×1.0이 본 피팅과 같음, 사용자 파일 경로의 bottlebrush 분석이 6.5절(#6-6) 결과와 같고 경고 없음, 시작값 R을 바꿔도 결과가 같고 피팅 구간을 바꿔도 3σ 안 (190 °C 파일) |
+
+bottlebrush 모델로 실행하면 T4, T8은 선형 예제 9개 전용이라 건너뜁니다 (`12 of 14`).
+
+</details>
+
 - 명세서(`docs/SPEC*.md`)와 정답지(`reference/golden.json`, `reference/golden_bb.json`)는 claude.ai에서, 노트북은 Claude Code가 명세서만 보고 작성했습니다. 단계별 결정은 `docs/NOTES.md`에 있습니다.
 - `reference/compare.py`가 노트북 결과(`outputs/key_results*.json`)를 정답지와 비교합니다: 값 160개 + 86개가 모두 `ALL VALUES AGREE WITH THE REFERENCE`입니다.
 - 마지막 확인은 Google Colab에서 했습니다: v6 노트북의 시험해 보기 1번(zip 업로드)이 `14 of 14 self-tests passed`, `total run time: 69.3 s`였습니다. 업로드 창에서 취소하면 예제 파일 9개를 GitHub에서 읽어 대신 실행되는 것도 확인했습니다. `sampleA_T204C_A.csv` 업로드(q 단위 Å⁻¹) 시험은 v2 노트북으로 했습니다.
